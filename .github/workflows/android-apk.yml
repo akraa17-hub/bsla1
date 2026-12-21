@@ -1,0 +1,165 @@
+name: Build Android APK (BOUSALAH 2.0)
+
+on:
+  workflow_dispatch:
+    inputs:
+      api_base_url:
+        description: 'Optional HTTPS API base URL for live AI features (leave empty for offline-only APK)'
+        required: false
+        default: ''
+      version_name:
+        description: 'Optional Android versionName override (default: 0.8.0)'
+        required: false
+        default: '0.8.0'
+  push:
+    branches:
+      - main
+      - master
+    paths:
+      - 'src/**'
+      - 'public/**'
+      - 'android/**'
+      - 'capacitor.config.ts'
+      - 'index.html'
+      - 'package.json'
+      - 'bun.lock'
+      - 'vite.config.ts'
+      - '.github/workflows/android-apk.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  build-android-apk:
+    name: Build Installable Android APK
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Setup Java 21 (Temurin)
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '21'
+
+      - name: Setup Android SDK (API 36)
+        uses: android-actions/setup-android@v3
+        with:
+          packages: 'platforms;android-36 build-tools;36.0.0'
+
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Run TypeScript check and automated tests
+        run: |
+          set -o pipefail
+          echo "## BOUSALAH Android Cloud Build" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Application ID (provisional): \`com.bousalah.app\`" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Version Code: \`${{ github.run_number }}\`" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Version Name: \`${{ github.event.inputs.version_name || '0.8.0' }}\`" >> "$GITHUB_STEP_SUMMARY"
+          npm run lint
+          npm test
+
+      - name: Verify no real secrets or server SDK bundled in client source
+        run: |
+          if grep -rnIE 'AIza[0-9A-Za-z_-]{30,}' src public index.html; then
+            echo "::error::Potential API key detected in client source!"
+            exit 1
+          fi
+          if grep -rnIE "from ['\"]@google/genai['\"]" src; then
+            echo "::error::Server-only @google/genai import detected in client src/!"
+            exit 1
+          fi
+
+      - name: Build web assets (bundled into APK)
+        env:
+          VITE_API_BASE_URL: ${{ github.event.inputs.api_base_url || vars.VITE_API_BASE_URL || '' }}
+        run: |
+          if [ -n "$VITE_API_BASE_URL" ]; then
+            echo "- AI Remote API: configured (HTTPS)" >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "- AI Remote API: not configured (offline-first local APK)" >> "$GITHUB_STEP_SUMMARY"
+          fi
+          npm run build
+
+      - name: Verify built dist does not contain server API keys
+        run: |
+          if grep -rnIE 'AIza[0-9A-Za-z_-]{30,}' dist; then
+            echo "::error::Potential API key detected in dist/ bundle!"
+            exit 1
+          fi
+
+      - name: Sync Capacitor Android project
+        run: npx cap sync android
+
+      - name: Decode optional stable signing keystore from GitHub Secrets
+        id: signing
+        env:
+          KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          KEYSTORE_PASS: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          KEY_PASS: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          if [ -n "$KEYSTORE_B64" ] && [ -n "$KEYSTORE_PASS" ] && [ -n "$KEY_ALIAS" ] && [ -n "$KEY_PASS" ]; then
+            echo "$KEYSTORE_B64" | base64 --decode > "$RUNNER_TEMP/bousalah-signing.jks"
+            echo "stable_signing=true" >> "$GITHUB_OUTPUT"
+            echo "keystore_path=$RUNNER_TEMP/bousalah-signing.jks" >> "$GITHUB_OUTPUT"
+            echo "- Signing: **Stable keystore from GitHub Secrets (in-place upgrades enabled)**" >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "stable_signing=false" >> "$GITHUB_OUTPUT"
+            echo "keystore_path=" >> "$GITHUB_OUTPUT"
+            echo "::warning::Stable signing secrets not configured yet. Falling back to runner debug keystore (uninstall may be needed across separate CI runs)."
+            echo "- Signing: Ephemeral debug keystore (configure ANDROID_KEYSTORE_* secrets for seamless upgrades)" >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Ensure Gradle wrapper is executable
+        run: chmod +x android/gradlew
+
+      - name: Build Android APK with Gradle
+        working-directory: android
+        env:
+          ANDROID_VERSION_CODE: ${{ github.run_number }}
+          ANDROID_VERSION_NAME: ${{ github.event.inputs.version_name || '0.8.0' }}
+          ANDROID_KEYSTORE_PATH: ${{ steps.signing.outputs.keystore_path }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: ./gradlew assembleDebug --no-daemon --stacktrace
+
+      - name: Verify APK integrity, signature, and checksum
+        id: apk
+        run: |
+          APK_SRC="android/app/build/outputs/apk/debug/app-debug.apk"
+          VERSION_NAME="${{ github.event.inputs.version_name || '0.8.0' }}"
+          APK_OUT="bousalah-${VERSION_NAME}-b${{ github.run_number }}-debug.apk"
+          test -s "$APK_SRC"
+          cp "$APK_SRC" "$APK_OUT"
+          echo "apk_file=$APK_OUT" >> "$GITHUB_OUTPUT"
+          ls -lh "$APK_OUT"
+          SHA=$(sha256sum "$APK_OUT" | awk '{print $1}')
+          echo "- APK Artifact: \`$APK_OUT\`" >> "$GITHUB_STEP_SUMMARY"
+          echo "- SHA-256: \`$SHA\`" >> "$GITHUB_STEP_SUMMARY"
+          if command -v apksigner >/dev/null 2>&1; then
+            apksigner verify --print-certs "$APK_OUT" | head -n 6
+          elif [ -n "$ANDROID_HOME" ] && [ -x "$ANDROID_HOME/build-tools/36.0.0/apksigner" ]; then
+            "$ANDROID_HOME/build-tools/36.0.0/apksigner" verify --print-certs "$APK_OUT" | head -n 6
+          fi
+
+      - name: Remove temporary decoded keystore
+        if: always()
+        run: rm -f "$RUNNER_TEMP/bousalah-signing.jks"
+
+      - name: Upload installable APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: bousalah-android-apk-b${{ github.run_number }}
+          path: ${{ steps.apk.outputs.apk_file }}
+          retention-days: 30

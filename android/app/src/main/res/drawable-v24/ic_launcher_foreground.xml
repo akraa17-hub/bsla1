@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="512"
+    android:viewportHeight="512">
+    <!-- Scaled inside adaptive icon 66% safe zone around center (256, 256) -->
+    <group
+        android:pivotX="256"
+        android:pivotY="256"
+        android:scaleX="0.62"
+        android:scaleY="0.62">
+        <!-- Outer dial circle -->
+        <path
+            android:fillColor="#182B3A"
+            android:strokeColor="#C29A50"
+            android:strokeWidth="12"
+            android:pathData="M256,66 A190,190 0 1,0 256,446 A190,190 0 1,0 256,66 Z" />
+        <!-- Inner subtle ring -->
+        <path
+            android:fillColor="#00000000"
+            android:strokeColor="#59C29A50"
+            android:strokeWidth="5"
+            android:pathData="M256,102 A154,154 0 1,0 256,410 A154,154 0 1,0 256,102 Z" />
+        <!-- Cardinal ticks -->
+        <path
+            android:strokeColor="#C29A50"
+            android:strokeWidth="10"
+            android:strokeLineCap="round"
+            android:pathData="M256,74 L256,104 M256,408 L256,438 M74,256 L104,256 M408,256 L438,256" />
+        <!-- Secondary diagonal star -->
+        <path
+            android:fillColor="#243E52"
+            android:pathData="M182,182 L256,226 L330,182 L286,256 L330,330 L256,286 L182,330 L226,256 Z" />
+        <!-- North needle (Gold + Ivory) -->
+        <path
+            android:fillColor="#C29A50"
+            android:pathData="M256,96 L294,256 L256,232 Z" />
+        <path
+            android:fillColor="#F5F3ED"
+            android:pathData="M256,96 L218,256 L256,232 Z" />
+        <!-- South needle -->
+        <path
+            android:fillColor="#2C4A63"
+            android:pathData="M256,416 L294,256 L256,280 Z" />
+        <path
+            android:fillColor="#1E3446"
+            android:pathData="M256,416 L218,256 L256,280 Z" />
+        <!-- East/West accents -->
+        <path
+            android:fillColor="#BFC29A50"
+            android:pathData="M416,256 L256,218 L280,256 Z" />
+        <path
+            android:fillColor="#80C29A50"
+            android:pathData="M96,256 L256,218 L232,256 Z" />
+        <!-- Center pivot -->
+        <path
+            android:fillColor="#101D29"
+            android:strokeColor="#C29A50"
+            android:strokeWidth="10"
+            android:pathData="M256,234 A22,22 0 1,0 256,278 A22,22 0 1,0 256,234 Z" />
+        <path
+            android:fillColor="#F5F3ED"
+            android:pathData="M256,248 A8,8 0 1,0 256,264 A8,8 0 1,0 256,248 Z" />
+    </group>
+</vector>

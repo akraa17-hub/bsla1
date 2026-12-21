@@ -1,0 +1,184 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --color-canvas: var(--bg-primary);
+  --color-surface: var(--bg-secondary);
+  --color-elevated: var(--bg-elevated);
+  --color-surface-hover: var(--bg-hover);
+  --color-backdrop: var(--bg-backdrop);
+
+  --color-line: var(--border-primary);
+  --color-line-subtle: var(--border-subtle);
+  --color-line-strong: var(--border-strong);
+  --color-line-hover: var(--border-hover);
+
+  --color-ink: var(--text-primary);
+  --color-muted: var(--text-secondary);
+  --color-on-accent: var(--text-on-accent);
+
+  --color-accent: var(--accent-gold);
+  --color-accent-hover: var(--accent-gold-hover);
+  --color-accent-active: var(--accent-gold-active);
+
+  --color-ok: var(--status-success);
+  --color-warn: var(--status-warning);
+  --color-bad: var(--status-danger);
+}
+
+@layer base {
+  /* Default: Dark Theme (داكن — هوية بوصلة الأصلية) */
+  :root,
+  [data-theme='dark'] {
+    color-scheme: dark;
+    --bg-primary: #101D29;
+    --bg-secondary: #182B3A;
+    --bg-elevated: #1E3446;
+    --bg-hover: #223B4F;
+    --bg-backdrop: #0A131B;
+
+    --border-primary: #243E52;
+    --border-subtle: #264156;
+    --border-strong: #2C4A63;
+    --border-hover: #375A75;
+
+    --text-primary: #F5F3ED;
+    --text-secondary: #AAB5BE;
+    --text-on-accent: #101D29;
+
+    --accent-gold: #C29A50;
+    --accent-gold-hover: #D4AC62;
+    --accent-gold-active: #E0B15C;
+
+    --status-success: #4DAA83;
+    --status-warning: #D5A34C;
+    --status-danger: #D96B6B;
+  }
+
+  /* Light / White Theme (أبيض — قراءة نهارية عالية الوضوح) */
+  [data-theme='light'] {
+    color-scheme: light;
+    --bg-primary: #F5F6F8;
+    --bg-secondary: #FFFFFF;
+    --bg-elevated: #EBEEF2;
+    --bg-hover: #E2E7EE;
+    --bg-backdrop: #16202A;
+
+    --border-primary: #D8DFE8;
+    --border-subtle: #E2E8F0;
+    --border-strong: #B8C4D4;
+    --border-hover: #8FA1B8;
+
+    --text-primary: #13202C;
+    --text-secondary: #4D5D6C;
+    --text-on-accent: #FFFFFF;
+
+    --accent-gold: #9A742B;
+    --accent-gold-hover: #836222;
+    --accent-gold-active: #6F521B;
+
+    --status-success: #1D7A57;
+    --status-warning: #A66E14;
+    --status-danger: #C03B3B;
+  }
+
+  /* Gray Theme (رمادي — مريح للعين ومتوازن) */
+  [data-theme='gray'] {
+    color-scheme: dark;
+    --bg-primary: #2A2E34;
+    --bg-secondary: #343941;
+    --bg-elevated: #3E444E;
+    --bg-hover: #484F5B;
+    --bg-backdrop: #181B20;
+
+    --border-primary: #4A515D;
+    --border-subtle: #525A67;
+    --border-strong: #5E6776;
+    --border-hover: #737E90;
+
+    --text-primary: #EEF1F4;
+    --text-secondary: #B9C1CA;
+    --text-on-accent: #1C2024;
+
+    --accent-gold: #CCA55A;
+    --accent-gold-hover: #DAB56E;
+    --accent-gold-active: #E4C282;
+
+    --status-success: #56B58E;
+    --status-warning: #DEB057;
+    --status-danger: #E07A7A;
+  }
+
+  html {
+    font-family: 'Cairo', system-ui, -apple-system, sans-serif;
+    direction: rtl;
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+    overscroll-behavior-y: contain;
+  }
+
+  body {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    min-height: 100vh;
+    min-height: 100dvh;
+    overflow-x: hidden;
+    line-height: 1.65;
+    transition: background-color 0.2s ease, color 0.2s ease;
+    padding-left: env(safe-area-inset-left);
+    padding-right: env(safe-area-inset-right);
+  }
+}
+
+.safe-pt {
+  padding-top: env(safe-area-inset-top);
+}
+
+.safe-pb {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.android-bottom-nav {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
+
+.font-mono-num {
+  font-family: 'IBM Plex Mono', monospace;
+  font-variant-numeric: tabular-nums;
+  direction: ltr;
+  display: inline-block;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Smooth touch targets on Android */
+@media (pointer: coarse) {
+  button,
+  a,
+  select {
+    touch-action: manipulation;
+  }
+}
+
+/* Subtle theme-aware scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-primary);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-gold);
+}

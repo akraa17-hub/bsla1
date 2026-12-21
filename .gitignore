@@ -1,0 +1,15 @@
+node_modules/
+build/
+dist/
+coverage/
+.DS_Store
+*.log
+.env*
+!.env.example
+.backups/
+*.jks
+*.keystore
+*.apk
+*.aab
+*.zip
+*.tar.gz

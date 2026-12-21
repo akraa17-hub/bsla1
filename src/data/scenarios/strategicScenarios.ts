@@ -1,0 +1,1626 @@
+import { Scenario } from '../../types/bousalah';
+import { buildScenarioFromBlueprint, ScenarioBlueprint } from './scenarioBuilder';
+
+const strategicBlueprints: ScenarioBlueprint[] = [
+  {
+    id: 'strat_01',
+    worldId: 'strategic',
+    title: 'حرب الأسعار مع المنافس الممول حديثًا',
+    subtitle: 'نظرية الألعاب والتفكير من الدرجة الثانية في المواجهات التنافسية',
+    difficulty: 4,
+    estimatedMinutes: 5,
+    decisionType: 'نظرية الألعاب وتحليل المنافسين',
+    targetSkills: ['consequence_foresight', 'logical_analysis', 'alternative_generation'],
+    patternBreakerFor: 'risk_aversion',
+    initialSituation:
+      'تدير منصة خدمات لوجستية مربحة بحصة سوقية 40%. اليوم أعلن منافسك الرئيسي (الذي جمع تمويلًا ضخمًا للتو) عن خفض أسعاره بنسبة 30% لاجتذاب عملائك. مدير المبيعات لديك يطالب بخفض فوري مماثل بنسبة 30% لحماية الحصة السوقية، علمًا أن هامش ربحك الصافي الحالي هو 22%.',
+    knownFacts: [
+      'خفض أسعارك بنسبة 30% يعني أنك ستخسر 8% على كل طلب تنفذه.',
+      'المنافس يمتلك سيولة نقدية تتحمل البيع بخسارة لمدة 14 شهرًا، بينما احتياطيك النقدي يتحمل الخسارة لـ5 أشهر فقط.',
+      'عملاؤك من الشركات المتوسطة يرتبطون معك بسبب دقة التوصيل والربط البرمجي مع مستودعاتهم.',
+    ],
+    missingInformation: [
+      'أداء المنافس التشغيلي بعد تدفق الطلبات الرخيصة عليه، وهل بنيته تتحمل هذا الحجم.',
+      'أي شريحة من عملائك حساسة للسعر فقط، وأي شريحة حساسة للموثوقية وتكلفة التبديل.',
+    ],
+    hiddenAssumptions: [
+      'افتراض أن جميع العملاء يختارون المورد الأرخص بصرف النظر عن تكلفة التبديل وجودة الخدمة.',
+      'افتراض أن الرد الوحيد على خفض السعر هو خفض السعر (اللعبة المتماثلة).',
+    ],
+    stakeholders: [
+      {
+        name: 'عملاء الشركات المتوسطة (B2B)',
+        role: 'مصدر 75% من أرباحك',
+        declaredPosition: 'نسمع عن عروض أرخص في السوق، فماذا تقدمون لنا؟',
+        hiddenInterest: 'يخشون تعطل شحناتهم أكثر مما يهمهم توفير 15% في الفاتورة.',
+      },
+      {
+        name: 'المنافس الممول',
+        role: 'المهاجم السعري',
+        declaredPosition: 'الاستحواذ على السوق بحرق النقد.',
+        hiddenInterest: 'جرّك إلى حرب استنزاف مالي لا تطيقها خزينتك.',
+      },
+    ],
+    conflictingGoals: [
+      'الحفاظ على العملاء الرئيسيين والحصة السوقية.',
+      'حماية هامش الربح والاحتياطي النقدي من الاستنزاف القاتل.',
+    ],
+    stage1: {
+      stageTitle: 'المرحلة الأولى: اختيار الاستراتيجية التنافسية',
+      narrative:
+        'فريقك ينتظر قرارك بشأن التسعير الجديد قبل بداية الشهر القادم.',
+      promptQuestion: 'ما استراتيجيتك للرد على خطوة المنافس؟',
+      additionalInfo: {
+        buttonLabel: 'أحتاج إلى معلومات إضافية: تحليل شرائح العملاء ومراقبة جودة تسليم المنافس في أسبوعه الأول',
+        revealedText:
+          'أظهر التحليل أن 70% من أرباحك تأتي من شركات مرتبطة برمجيًا بنظامك وتخسر كثيرًا لو تأخرت شحنة واحدة، كما تبين أن مستودعات المنافس تكدست بالطلبات الرخيصة المنخفضة الهامش وارتفعت نسبة التأخير لديه إلى 28%!',
+        costNote: 'تحليل بيانات السوق خلال 48 ساعة.',
+        skillBonus: { consequence_foresight: 9, critical_thinking: 8 },
+      },
+      options: [
+        {
+          id: 'strat_01_o1',
+          label: 'مطابقة خفض السعر بنسبة 30% عبر جميع الشرائح فورًا لمنع انتقال أي عميل',
+          philosophy: 'المواجهة المتماثلة في ملعب الخصم الأقوى ماليًا',
+          decisionQualityScore: 40,
+          outcomeQualityScore: 32,
+          skillImpacts: {
+            logical_analysis: 42,
+            critical_thinking: 38,
+            alternative_generation: 35,
+            consequence_foresight: 32,
+            stakeholder_empathy: 50,
+            cognitive_flexibility: 40,
+          },
+          strengthPoint: 'أظهرت رغبة في الدفاع عن الحصة السوقية.',
+          improvementNote: 'خوض حرب استنزاف نقدي أمام خصم يملك ثلاثة أضعاف سيولتك هو انتحار استراتيجي؛ هذه نتيجة الدرجة الثانية التي لم تحسبها.',
+          unexaminedAssumption: 'افترضت أن المنافس سيتوقف إذا خفضت سعرك، بينما هدفه أصلًا استنزاف سيولتك.',
+          patternSignal: 'rushed_closure',
+          leadsToBranch: 'A',
+        },
+        {
+          id: 'strat_01_o2',
+          label: 'رفض حرب الأسعار العامة؛ تثبيت السعر مع إضافة «ضمان الالتزام بالوقت أو استرداد الرسوم» وعقود ولاء سنوية للشركات الكبرى، وترك الطلبات الفردية الخاسرة تغرق عمليات المنافس',
+          philosophy: 'اللعب غير المتماثل وتغيير قواعد المنافسة نحو الموثوقية',
+          decisionQualityScore: 95,
+          outcomeQualityScore: 94,
+          skillImpacts: {
+            logical_analysis: 95,
+            critical_thinking: 94,
+            alternative_generation: 96,
+            consequence_foresight: 96,
+            stakeholder_empathy: 90,
+            cognitive_flexibility: 92,
+          },
+          strengthPoint: 'فكرت من الدرجة الثانية: تركت المنافس يستهلك أمواله وطاقته التشغيلية في الشريحة الأقل ربحية، وحصنت الشريحة المربحة بالقيمة والموثوقية.',
+          improvementNote: 'عزز الربط البرمجي مع عملائك الكبار لرفع تكلفة التبديل (Switching Cost).',
+          leadsToBranch: 'B',
+        },
+        {
+          id: 'strat_01_o3',
+          label: 'تجاهل تحرك المنافس تمامًا وعدم تقديم أي ميزة إضافية أو تواصل مع عملائك',
+          philosophy: 'الجمود الدفاعي وتجاهل إشارات السوق',
+          decisionQualityScore: 54,
+          outcomeQualityScore: 48,
+          skillImpacts: {
+            logical_analysis: 55,
+            critical_thinking: 52,
+            alternative_generation: 45,
+            consequence_foresight: 50,
+            stakeholder_empathy: 48,
+            cognitive_flexibility: 48,
+          },
+          strengthPoint: 'حافظت على هامش الربح مؤقتًا.',
+          improvementNote: 'عدم الدخول في حرب أسعار لا يعني الجمود؛ عملاؤك يحتاجون أسبابًا ملموسة ومزايا قيمة للبقاء معك.',
+          patternSignal: 'risk_aversion',
+          leadsToBranch: 'C',
+        },
+      ],
+    },
+    stage2Branches: [
+      {
+        branchKey: 'A',
+        stageTitle: 'المرحلة الثانية: نزيف السيولة في الشهر الثالث',
+        narrative:
+          'بعد ثلاثة أشهر من البيع بخسارة 8%، تآكل نصف احتياطيك النقدي، بينما لا يزال المنافس مستمرًا في الدعم السعري.',
+        newInfoTitle: 'اختناق تشغيلي لدى المنافس',
+        newInfoDetail:
+          'بدأ عملاء الشركات يشتكون من تدهور خدمة المنافس وتأخر شحناته.',
+        promptQuestion: 'كيف تنقذ شركتك من استنزاف السيولة؟',
+        options: [
+          {
+            id: 'strat_01_a1',
+            label: 'إيقاف الخصم العام فورًا، وإعادة التسعير المبني على مستوى الخدمة المضمون (SLA) لاستقطاب الشركات الباحثة عن الدقة',
+            philosophy: 'تصحيح التموضع الاستراتيجي قبل نفاد النقد',
+            decisionQualityScore: 86,
+            outcomeQualityScore: 76,
+            skillImpacts: {
+              logical_analysis: 88,
+              critical_thinking: 86,
+              alternative_generation: 85,
+              consequence_foresight: 86,
+              stakeholder_empathy: 84,
+              cognitive_flexibility: 92,
+            },
+            strengthPoint: 'خرجت من فخ حرب الأسعار قبل نفاد احتياطيك النقدي.',
+            improvementNote: 'درس استراتيجي: لا تلعب أبدًا لعبة صممها خصمك لتناسب نقاط قوته هو.',
+            endingKey: 'E3',
+          },
+          {
+            id: 'strat_01_a2',
+            label: 'الاستمرار في الخصم والاقتراض البنكي لمواصلة حرب الأسعار',
+            philosophy: 'الانتحار المالي بدافع العناد التنافسي',
+            decisionQualityScore: 28,
+            outcomeQualityScore: 20,
+            skillImpacts: {
+              logical_analysis: 28,
+              critical_thinking: 25,
+              alternative_generation: 28,
+              consequence_foresight: 22,
+              stakeholder_empathy: 35,
+              cognitive_flexibility: 22,
+            },
+            strengthPoint: 'لا توجد نقطة قوة.',
+            improvementNote: 'الاقتراض لتمويل مبيعات خاسرة أمام خصم أعمق جيبًا يؤدي للإفلاس الحتمي.',
+            patternSignal: 'sunk_cost_rigidity',
+            endingKey: 'E2',
+          },
+        ],
+      },
+      {
+        branchKey: 'B',
+        stageTitle: 'المرحلة الثانية: ارتداد الطلبات الرخيصة على المنافس',
+        narrative:
+          'حدث ما توقعته تمامًا: تدفقت الطلبات الفردية الحساسة للسعر على المنافس فاختنقت مستودعاته وتراجعت دقة توصيله، بينما بقي 92% من عملاء الشركات المربحين معك بفضل ضمان الخدمة والربط البرمجي.',
+        newInfoTitle: 'عودة العملاء الهاربين',
+        newInfoDetail:
+          'الشركات القليلة التي جربت المنافس عادت تطلب التعاقد معك هربًا من أعطال التأخير لديه.',
+        promptQuestion: 'كيف تستثمر هذه اللحظة الاستراتيجية؟',
+        options: [
+          {
+            id: 'strat_01_b1',
+            label: 'الترحيب بعودة الشركات بعقود سنوية مستقرة واستثمار أرباحك في أتمتة التتبع اللحظي لتعميق الفارق النوعي',
+            philosophy: 'تعميق الخندق التنافسي (Competitive Moat)',
+            decisionQualityScore: 96,
+            outcomeQualityScore: 96,
+            skillImpacts: {
+              logical_analysis: 96,
+              critical_thinking: 95,
+              alternative_generation: 95,
+              consequence_foresight: 97,
+              stakeholder_empathy: 92,
+              cognitive_flexibility: 94,
+            },
+            strengthPoint: 'حولت هجوم المنافس السعري إلى عبء تشغيلي ومالي عليه، وخرجت بربحية أعلى وخندق تنافسي أعمق.',
+            improvementNote: 'نموذج مثالي للتفكير من الدرجة الثانية في نظرية الألعاب.',
+            endingKey: 'E1',
+          },
+          {
+            id: 'strat_01_b2',
+            label: 'فرض غرامات أو أسعار عقابية مضاعفة على العملاء العائدين',
+            philosophy: 'الانتقام التجاري قصير النظر',
+            decisionQualityScore: 54,
+            outcomeQualityScore: 58,
+            skillImpacts: {
+              logical_analysis: 56,
+              critical_thinking: 55,
+              alternative_generation: 50,
+              consequence_foresight: 52,
+              stakeholder_empathy: 45,
+              cognitive_flexibility: 55,
+            },
+            strengthPoint: 'حاولت تعظيم العائد الفوري.',
+            improvementNote: 'العميل العائد بعد تجربة المنافس هو أفضل سفير لجودتك؛ تسهيل عودته بعقد سنوي أذكى من معاقبته.',
+            endingKey: 'E3',
+          },
+        ],
+      },
+      {
+        branchKey: 'C',
+        stageTitle: 'المرحلة الثانية: تسرب جزء من العملاء بسبب غياب التمايز المعلن',
+        narrative:
+          'لأنك لم تتواصل مع عملائك ولم تبرز قيمة الموثوقية، انتقل 20% منهم للمنافس ظنًا منهم أن الخدمتين متطابقتان.',
+        newInfoTitle: 'فرصة استعادة المبادرة',
+        newInfoDetail:
+          'بدأ العملاء المنتقلون يعانون من تأخر شحنات المنافس.',
+        promptQuestion: 'كيف تتحرك الآن؟',
+        options: [
+          {
+            id: 'strat_01_c1',
+            label: 'إطلاق باقة «الموثوقية المضمونة للشركات» مع ربط تقني مجاني واستقطاب العملاء المتضررين من تأخر المنافس',
+            philosophy: 'التمايز القيمي النشط',
+            decisionQualityScore: 86,
+            outcomeQualityScore: 84,
+            skillImpacts: {
+              logical_analysis: 86,
+              critical_thinking: 85,
+              alternative_generation: 88,
+              consequence_foresight: 86,
+              stakeholder_empathy: 86,
+              cognitive_flexibility: 88,
+            },
+            strengthPoint: 'أبرزت القيمة الحقيقية التي تبرر فارق السعر.',
+            improvementNote: 'التواصل الاستباقي عند أول تحرك للمنافس كان سيمنع تسرب الـ20% أصلًا.',
+            endingKey: 'E1',
+          },
+          {
+            id: 'strat_01_c2',
+            label: 'الرضوخ المتأخر وخفض الأسعار 30% الآن بعد خسارة جزء من العملاء',
+            philosophy: 'أسوأ الخيارين: خسارة الحصة أولًا ثم خسارة الهامش ثانيًا',
+            decisionQualityScore: 38,
+            outcomeQualityScore: 34,
+            skillImpacts: {
+              logical_analysis: 38,
+              critical_thinking: 36,
+              alternative_generation: 35,
+              consequence_foresight: 35,
+              stakeholder_empathy: 42,
+              cognitive_flexibility: 38,
+            },
+            strengthPoint: 'حاولت وقف التسرب.',
+            improvementNote: 'خفض السعر المتأخر في لحظة تعثر المنافس تشغيليًا يضيع عليك ميزتك الأهم.',
+            endingKey: 'E2',
+          },
+        ],
+      },
+    ],
+    endings: {
+      E1: {
+        id: 'strat_01_e1',
+        title: 'انتصار استراتيجي غير متماثل وحماية الربحية',
+        summary:
+          'احترقت سيولة المنافس في خدمة الطلبات الرخيصة واضطر لرفع أسعاره بعد 8 أشهر، بينما احتفظت بأفضل عملاء السوق وحققت نموًا صافيًا في الأرباح.',
+        outcomeType: 'good_decision_good_outcome',
+        decisionQuality: 95,
+        outcomeQuality: 95,
+        decisionVsOutcomeExplanation:
+          'التفكير من الدرجة الثانية كشف أن دعم المنافس للأسعار بـ30% سيجلب له العملاء الأكثر تكلفة والأقل ولاءً، فتركته يستنزف نفسه وحصنت عملاء القيمة.',
+        longTermImpact: 'قيادة السوق في قطاع الشركات مع ربحية صحية ومستدامة.',
+        stakeholderReactions: [
+          { stakeholder: 'عملاء الشركات الكبرى', reaction: 'ولاء مرتفع لأن دقة التوصيل لديك حمت سلاسل إمدادهم.' },
+          { stakeholder: 'مجلس الإدارة', reaction: 'إشادة ببراعتك في تجنب فخ حرب الأسعار.' },
+        ],
+      },
+      E2: {
+        id: 'strat_01_e2',
+        title: 'استنزاف مالي في معركة اختارها الخصم',
+        summary:
+          'أدخلت شركتك في نزيف نقدي حاد أفقدك القدرة على الاستثمار في جودة الخدمة، فتضررت ربحيتك وسمعتك معًا.',
+        outcomeType: 'weak_decision_bad_outcome',
+        decisionQuality: 36,
+        outcomeQuality: 28,
+        decisionVsOutcomeExplanation:
+          'الاستجابة الانعكاسية (خفض السعر مقابل خفض السعر) دون حساب القدرة المالية النسبية هي خطأ قاتل في نظرية الألعاب.',
+        longTermImpact: 'أزمة سيولة واضطرار لتقليص العمليات.',
+        stakeholderReactions: [
+          { stakeholder: 'المستثمرون', reaction: 'استياء من تدمير هامش الربح دون مبرر استراتيجي.' },
+        ],
+      },
+      E3: {
+        id: 'strat_01_e3',
+        title: 'تعافٍ استراتيجي بعد خسارة تكتيكية أولى',
+        summary:
+          'استعادت الشركة توازنها بعد التحول نحو التنافس على جودة الخدمة وضمان الوقت، وإن كانت قد خسرت جزءًا من السيولة في البداية.',
+        outcomeType: 'balanced_tradeoff',
+        decisionQuality: 74,
+        outcomeQuality: 72,
+        decisionVsOutcomeExplanation:
+          'التصحيح نحو التمايز النوعي أنقذ الموقف في الشوط الثاني.',
+        longTermImpact: 'استقرار تدريجي في الحصة السوقية.',
+        stakeholderReactions: [
+          { stakeholder: 'فريق المبيعات', reaction: 'تعلموا بيع القيمة والموثوقية بدل بيع السعر الأرخص.' },
+        ],
+      },
+    },
+    alternativePathSuggestion: {
+      title: 'استراتيجية الجودو التنافسية (استخدام اندفاع الخصم ضده)',
+      explanation:
+        'حين يبيع المنافس بأقل من التكلفة، لا تشاركه النزيف؛ حصّن عملاءك المربحين برفع تكلفة التبديل وضمان الخدمة، واترك الطلبات الخاسرة تستنزف سيولته.',
+    },
+    coreLesson:
+      'التفكير الاستراتيجي يسأل: «ماذا سيحدث للمنافس نفسه بعد أن ينجح في خطوته الأولى؟»؛ أحيانًا يكون أكبر عقاب لخصمك أن تتركه ينفذ خطته الخاسرة.',
+    practicalExercise: {
+      question: 'فكر في منافسة مهنية أو تجارية تواجهها:',
+      reflectionPrompts: [
+        'هل تنافس في الملعب الذي يتفوق فيه خصمك أم في الملعب الذي تتفوق فيه أنت؟',
+        'ما الميزة التي يقدّرها أفضل عملائك أكثر من السعر الرخيص؟',
+      ],
+    },
+    relatedAcademyLessonIds: ['acad_second_order', 'acad_game_theory'],
+  },
+  {
+    id: 'strat_02',
+    worldId: 'strategic',
+    title: 'مكافأة السرعة التي دمرت الجودة (الأثر الارتدادي)',
+    subtitle: 'التفكير المنظومي وقانون العواقب غير المقصودة في تصميم الحوافز',
+    difficulty: 3,
+    estimatedMinutes: 4,
+    decisionType: 'تفكير منظومي وتصميم حوافز',
+    targetSkills: ['consequence_foresight', 'critical_thinking', 'logical_analysis'],
+    initialSituation:
+      'لتقليل وقت انتظار العملاء في مركز الدعم الفني، أقررت مكافأة مالية شهرية للموظفين الذين يغلقون أكبر عدد من التذاكر في أقل من 4 دقائق. بعد شهر واحد، انخفض متوسط وقت المكالمة إلى 3 دقائق، لكن شكاوى العملاء المتكررة ارتفعت بنسبة 45% وتراجعت تقييمات الرضا!',
+    knownFacts: [
+      'الناس في أي منظومة يعدلون سلوكهم لتعظيم المؤشر الذي يُكافؤون عليه (قانون غودهارت).',
+      'متوسط زمن المكالمة انخفض فعلًا، لكن المشكلات لم تُحل من المرة الأولى.',
+      'العميل يضطر للاتصال 3 مرات لأن الموظف يغلق التذكرة سريعًا قبل حل جذر المشكلة.',
+    ],
+    missingInformation: [
+      'معدل «الحل من الاتصال الأول» (First Contact Resolution) وكيف تأثر بالحافز الجديد.',
+    ],
+    hiddenAssumptions: [
+      'افتراض أن سرعة إغلاق التذكرة تساوي سرعة حل مشكلة العميل.',
+      'افتراض أن الموظفين سيتبعون روح الهدف لا الحرفية الرقمية للمؤشر.',
+    ],
+    stakeholders: [
+      {
+        name: 'موظفو الدعم الفني',
+        role: 'المنفذون داخل المنظومة',
+        declaredPosition: 'نحن نحقق الرقم المطلوب (أقل من 4 دقائق) للحصول على المكافأة.',
+        hiddenInterest: 'تجنب التذاكر المعقدة التي تستغرق 10 دقائق وتضيع عليهم المكافأة.',
+      },
+      {
+        name: 'العملاء',
+        role: 'متلقو الخدمة',
+        declaredPosition: 'نريد حل مشكلتنا من أول اتصال لا إغلاق الخط في وجوهنا بسرعة.',
+        hiddenInterest: 'توفير وقتهم الإجمالي.',
+      },
+    ],
+    conflictingGoals: [
+      'الحفاظ على كفاءة وسرعة الاستجابة في المركز.',
+      'ضمان الحل الجذري لمشكلات العملاء من المرة الأولى.',
+    ],
+    stage1: {
+      stageTitle: 'المرحلة الأولى: تشخيص الخلل المنظومي',
+      narrative:
+        'تقرير الشهر الأول أمامك: سرعة قياسية في إغلاق التذاكر، وغضب متصاعد من العملاء.',
+      promptQuestion: 'كيف تعالج هذه المفارقة؟',
+      additionalInfo: {
+        buttonLabel: 'أحتاج إلى معلومات إضافية: فحص عينة من التذاكر المغلقة سريعًا',
+        revealedText:
+          'أظهر الفحص أن 40% من التذاكر المغلقة في 3 دقائق أُعيد فتحها من نفس العميل خلال 24 ساعة، وأن الموظفين كانوا يحولون المشكلات الصعبة أو يطلبون من العميل «إعادة تشغيل الجهاز والاتصال لاحقًا» لكسب نقاط السرعة!',
+        costNote: 'ساعة تحليل لسجلات التذاكر المعادة.',
+        skillBonus: { critical_thinking: 9, consequence_foresight: 8 },
+      },
+      options: [
+        {
+          id: 'strat_02_o1',
+          label: 'تشديد الرقابة وتوقيع عقوبات على الموظفين مع الإبقاء على نفس مؤشر الـ4 دقائق',
+          philosophy: 'لوم الأفراد مع الإبقاء على نظام الحوافز المعيب',
+          decisionQualityScore: 42,
+          outcomeQualityScore: 36,
+          skillImpacts: {
+            logical_analysis: 42,
+            critical_thinking: 40,
+            alternative_generation: 38,
+            consequence_foresight: 35,
+            stakeholder_empathy: 38,
+            cognitive_flexibility: 40,
+          },
+          strengthPoint: 'أدركت وجود تلاعب في إغلاق التذاكر.',
+          improvementNote: 'عندما تكافئ النظام على السرعة العمياء ثم تعاقب الموظفين عليها، فإنك تخلق تناقضًا يشل الفريق.',
+          unexaminedAssumption: 'افترضت أن المشكلة أخلاقية في الموظفين وليست بنيوية في المؤشر الذي صممته.',
+          leadsToBranch: 'A',
+        },
+        {
+          id: 'strat_02_o2',
+          label: 'إعادة تصميم الحافز ليرتكز على «الحل النهائي من الاتصال الأول (عدم معاودة العميل الاتصال خلال 7 أيام)» مدمجًا مع رضا العميل',
+          philosophy: 'إصلاح المنظومة ومواءمة المؤشر مع الغاية الحقيقية',
+          decisionQualityScore: 95,
+          outcomeQualityScore: 94,
+          skillImpacts: {
+            logical_analysis: 95,
+            critical_thinking: 94,
+            alternative_generation: 94,
+            consequence_foresight: 96,
+            stakeholder_empathy: 92,
+            cognitive_flexibility: 94,
+          },
+          strengthPoint: 'طبقت التفكير المنظومي: غيّرت قاعدة الحوافز فأصبح من مصلحة الموظف حل المشكلة جذريًا من المرة الأولى.',
+          improvementNote: 'افصل التذاكر التقنية المعقدة في مسار متخصص حتى لا تعطل الطابور السريع.',
+          leadsToBranch: 'B',
+        },
+        {
+          id: 'strat_02_o3',
+          label: 'إلغاء جميع الحوافز والمؤشرات والعودة للوضع القديم بدون قياس',
+          philosophy: 'التخلي عن القياس هربًا من عيوب المؤشر',
+          decisionQualityScore: 58,
+          outcomeQualityScore: 55,
+          skillImpacts: {
+            logical_analysis: 58,
+            critical_thinking: 56,
+            alternative_generation: 50,
+            consequence_foresight: 55,
+            stakeholder_empathy: 60,
+            cognitive_flexibility: 62,
+          },
+          strengthPoint: 'أوقفت الحافز الضار.',
+          improvementNote: 'العودة لغياب المؤشرات تعيد مشكلة طوابير الانتظار الطويلة التي هربت منها.',
+          leadsToBranch: 'C',
+        },
+      ],
+    },
+    stage2Branches: [
+      {
+        branchKey: 'A',
+        stageTitle: 'المرحلة الثانية: تذمر الموظفين واستمرار الشكاوى',
+        narrative:
+          'أصيب الموظفون بالإحباط لشعورهم بأنهم يُحاسبون على معيارين متناقضين، واستمرت التذاكر المكررة.',
+        newInfoTitle: 'مقترح من مشرف الجودة',
+        newInfoDetail:
+          'يقترح المشرف استبدال مؤشر «دقائق المكالمة» بمؤشر «نسبة الحل من المرة الأولى دون تكرار التذكرة».',
+        promptQuestion: 'هل تعتمد التعديل المنظومي الآن؟',
+        options: [
+          {
+            id: 'strat_02_a1',
+            label: 'اعتماد مؤشر الحل من المرة الأولى وإلغاء عقوبات المرحلة السابقة مع فرز التذاكر السريعة عن المعقدة',
+            philosophy: 'التحول من لوم الأفراد إلى إصلاح قواعد اللعبة',
+            decisionQualityScore: 88,
+            outcomeQualityScore: 84,
+            skillImpacts: {
+              logical_analysis: 88,
+              critical_thinking: 86,
+              alternative_generation: 86,
+              consequence_foresight: 88,
+              stakeholder_empathy: 88,
+              cognitive_flexibility: 92,
+            },
+            strengthPoint: 'صححت بنية الحوافز فاستقام السلوك تلقائيًا.',
+            improvementNote: 'تذكر دائمًا: السلوك السيئ لعدد كبير من الأفراد يعني وجود حافز مصمم بشكل خاطئ.',
+            endingKey: 'E1',
+          },
+          {
+            id: 'strat_02_a2',
+            label: 'الإصرار على مؤشر الـ4 دقائق مع تعيين مراقبين للاستماع لكل مكالمة',
+            philosophy: 'تضخيم البيروقراطية الرقابية لحماية مؤشر خاطئ',
+            decisionQualityScore: 36,
+            outcomeQualityScore: 30,
+            skillImpacts: {
+              logical_analysis: 36,
+              critical_thinking: 34,
+              alternative_generation: 32,
+              consequence_foresight: 32,
+              stakeholder_empathy: 30,
+              cognitive_flexibility: 30,
+            },
+            strengthPoint: 'لا توجد ميزة في تكبد تكلفة مراقبة لحماية مؤشر معيب.',
+            improvementNote: 'أضفت تكلفة رقابية باهظة بدل تعديل معادلة الحافز في سطر واحد.',
+            endingKey: 'E2',
+          },
+        ],
+      },
+      {
+        branchKey: 'B',
+        stageTitle: 'المرحلة الثانية: الأثر المنظومي الإيجابي المفاجئ',
+        narrative:
+          'بعد ربط المكافأة بـ«عدم حاجة العميل للاتصال مرة ثانية خلال 7 أيام»، حدث أمر مذهل: انخفض إجمالي عدد المكالمات الواردة للمركز بنسبة 35% لأن المشكلات أصبحت تُحل من جذورها في الاتصال الأول!',
+        newInfoTitle: 'فرصة القضاء على أسباب الاتصال من المنبع',
+        newInfoDetail:
+          'لاحظ الموظفون أن 30% من الاتصالات تدور حول خطوتين غامضتين في واجهة التطبيق يمكن تبسيطهما برمجيًا.',
+        promptQuestion: 'ما خطوتك التالية لتعميق التحسين المنظومي؟',
+        options: [
+          {
+            id: 'strat_02_b1',
+            label: 'تخصيص مكافأة إضافية لكل موظف دعم يكتشف سببًا جذريًا متكررًا في المنتج يساعد المهندسين على إزالته نهائيًا',
+            philosophy: 'الارتقاء من حل المشكلات إلى منع حدوثها من المنبع',
+            decisionQualityScore: 96,
+            outcomeQualityScore: 96,
+            skillImpacts: {
+              logical_analysis: 96,
+              critical_thinking: 95,
+              alternative_generation: 96,
+              consequence_foresight: 97,
+              stakeholder_empathy: 94,
+              cognitive_flexibility: 95,
+            },
+            strengthPoint: 'قمة التفكير المنظومي: لم تكتفِ بتحسين سرعة الحل بل قللت الحاجة للدعم الفني من أصلها.',
+            improvementNote: 'شارك هذه النتائج مع فريق تطوير المنتج أسبوعيًا.',
+            endingKey: 'E1',
+          },
+          {
+            id: 'strat_02_b2',
+            label: 'الاكتفاء بتحسن مؤشرات مركز الاتصال دون التدخل في فريق المنتج',
+            philosophy: 'التحسين الجزئي داخل حدود القسم فقط',
+            decisionQualityScore: 74,
+            outcomeQualityScore: 78,
+            skillImpacts: {
+              logical_analysis: 75,
+              critical_thinking: 74,
+              alternative_generation: 70,
+              consequence_foresight: 74,
+              stakeholder_empathy: 75,
+              cognitive_flexibility: 74,
+            },
+            strengthPoint: 'نجحت في إصلاح أداء مركز الدعم.',
+            improvementNote: 'الربط بين ملاحظات الدعم الفني وتطوير المنتج يضاعف الكفاءة المؤسسية.',
+            endingKey: 'E3',
+          },
+        ],
+      },
+      {
+        branchKey: 'C',
+        stageTitle: 'المرحلة الثانية: عودة طوابير الانتظار',
+        narrative:
+          'بعد إلغاء الحوافز، تراجعت الشكاوى من الإغلاق المتسرع لكن زمن الانتظار عاد للارتفاع إلى 12 دقيقة.',
+        newInfoTitle: 'تصميم مؤشر متوازن',
+        newInfoDetail:
+          'يمكنك الجمع بين مؤشر السرعة ومؤشر الحل النهائي من المرة الأولى.',
+        promptQuestion: 'كيف تعيد ضبط الأداء؟',
+        options: [
+          {
+            id: 'strat_02_c1',
+            label: 'تطبيق مؤشر مركب: مكافأة الإنتاجية مشروطة بألا تُعاد فتح التذكرة خلال 7 أيام وبمستوى رضا العميل',
+            philosophy: 'المؤشرات المتوازنة المضادة للتلاعب',
+            decisionQualityScore: 88,
+            outcomeQualityScore: 86,
+            skillImpacts: {
+              logical_analysis: 88,
+              critical_thinking: 86,
+              alternative_generation: 86,
+              consequence_foresight: 88,
+              stakeholder_empathy: 86,
+              cognitive_flexibility: 88,
+            },
+            strengthPoint: 'وضعت صمام أمان يمنع التضحية بالجودة من أجل السرعة.',
+            improvementNote: 'كل مؤشر كمي يحتاج دائمًا إلى مؤشر نوعي يوازنه.',
+            endingKey: 'E1',
+          },
+          {
+            id: 'strat_02_c2',
+            label: 'ترك الأمور بدون أي مؤشرات أداء والاكتفاء بالتوجيهات العامة',
+            philosophy: 'الإدارة بلا قياس',
+            decisionQualityScore: 48,
+            outcomeQualityScore: 45,
+            skillImpacts: {
+              logical_analysis: 48,
+              critical_thinking: 46,
+              alternative_generation: 45,
+              consequence_foresight: 45,
+              stakeholder_empathy: 52,
+              cognitive_flexibility: 48,
+            },
+            strengthPoint: 'تجنبت التلاعب بالمؤشرات.',
+            improvementNote: 'ما لا يُقاس بذكاء يتراجع أداؤه تدريجيًا.',
+            endingKey: 'E3',
+          },
+        ],
+      },
+    ],
+    endings: {
+      E1: {
+        id: 'strat_02_e1',
+        title: 'منظومة متوازنة تحل المشكلات من جذورها وتقلل الانتظار',
+        summary:
+          'عندما كافأت «الحل النهائي من الاتصال الأول»، اختفت الاتصالات المتكررة فانخفض ازدحام الخطوط تلقائيًا وارتفع رضا العملاء إلى 94%.',
+        outcomeType: 'good_decision_good_outcome',
+        decisionQuality: 95,
+        outcomeQuality: 95,
+        decisionVsOutcomeExplanation:
+          'إدراك أن «تقليل المكالمات المكررة» هو الطريق الحقيقي لتقليل وقت الانتظار حوّل الفشل الأول إلى نجاح منظومي باهر.',
+        longTermImpact: 'انخفاض عبء الدعم الفني وتحسن جودة المنتج الأساسي.',
+        stakeholderReactions: [
+          { stakeholder: 'العملاء', reaction: 'إشادة بحل مشكلاتهم من أول مكالمة باهتمام كامل.' },
+          { stakeholder: 'موظفو الدعم', reaction: 'شعور بالفخر المهني لأنهم يُكافؤون على جودة الحل لا على التخلص من المتصل.' },
+        ],
+      },
+      E2: {
+        id: 'strat_02_e2',
+        title: 'أرقام جميلة على الورق وغضب عارم في الواقع',
+        summary:
+          'استمر التقرير الشهري يظهر متوسط مكالمة 3 دقائق، بينما العملاء يغادرون المنصة بسبب إغلاق التذاكر دون حل حقيقي.',
+        outcomeType: 'weak_decision_bad_outcome',
+        decisionQuality: 38,
+        outcomeQuality: 32,
+        decisionVsOutcomeExplanation:
+          'حين يصبح المؤشر هدفًا بحد ذاته، يفقد قيمته كمقياس جيد (قانون غودهارت).',
+        longTermImpact: 'فقدان العملاء واستقالة الكفاءات الجادة في القسم.',
+        stakeholderReactions: [
+          { stakeholder: 'العملاء', reaction: 'سخط شديد من السطحية في التعامل مع بلاغاتهم.' },
+        ],
+      },
+      E3: {
+        id: 'strat_02_e3',
+        title: 'أداء مستقر داخل القسم مع فرصة للتوسع المنظومي',
+        summary:
+          'تحسنت مؤشرات مركز الاتصال بشكل ملحوظ، مع بقاء فرصة أكبر لربط مخرجات القسم بتحسين المنتج نفسه.',
+        outcomeType: 'balanced_tradeoff',
+        decisionQuality: 72,
+        outcomeQuality: 74,
+        decisionVsOutcomeExplanation:
+          'تم علاج المشكلة المباشرة بنجاح مقبول.',
+        longTermImpact: 'استقرار تشغيلي جيد.',
+        stakeholderReactions: [
+          { stakeholder: 'الفريق', reaction: 'ارتياح لعدالة التقييم.' },
+        ],
+      },
+    },
+    alternativePathSuggestion: {
+      title: 'مواءمة الحوافز مع النتيجة النهائية (Outcome-Aligned Incentives)',
+      explanation:
+        'لا تكافئ السرعة منفردة أبدًا؛ اربط أي مؤشر سرعة بشرط الجودة وعدم تكرار المشكلة (First Contact Resolution).',
+    },
+    coreLesson:
+      'أخبرني كيف تقيسني وكيف تكافئني، أخبرك كيف سأتصرف؛ الأنظمة تنتج بالضبط ما صُممت حوافزها لإنتاجه.',
+    practicalExercise: {
+      question: 'فكر في مؤشر أداء أو قاعدة مكافأة في عملك أو حياتك:',
+      reflectionPrompts: [
+        'لو أراد شخص تحقيق هذا الرقم بأسهل طريقة شكلية دون تحقيق الهدف الحقيقي، ماذا سيفعل؟',
+        'ما المؤشر الموازن الذي يمنع هذا الالتفاف؟',
+      ],
+    },
+    relatedAcademyLessonIds: ['acad_systems_thinking', 'acad_second_order'],
+  },
+  {
+    id: 'strat_03',
+    worldId: 'strategic',
+    title: 'قرار التوسع تحت ضباب عدم اليقين والفرصة المحدودة',
+    subtitle: 'اتخاذ القرار بمعلومات غير مكتملة وتصميم الخيارات القابلة للانعكاس',
+    difficulty: 4,
+    estimatedMinutes: 5,
+    decisionType: 'إدارة عدم اليقين والتفكير الاحتمالي',
+    targetSkills: ['cognitive_flexibility', 'alternative_generation', 'consequence_foresight'],
+    patternBreakerFor: 'analysis_paralysis',
+    isTimeLimited: true,
+    timeLimitSeconds: 180,
+    initialSituation:
+      'تملك سلسلة متاجر ناجحة في مدينتك، وعُرض عليك موقع استراتيجي في مدينة مجاورة بسعر تفضيلي يقل 25% عن السوق لأن المالك يسافر خلال 10 أيام. دراسات السوق المتوفرة لديك تغطي 65% فقط من البيانات التي تطلبها عادة، وإعداد دراسة شاملة يستغرق 6 أسابيع (أي بعد ضياع الموقع).',
+    knownFacts: [
+      'المؤشرات الأولية (65% من البيانات) إيجابية وتظهر طلبًا رقميًا متناميًا من تلك المدينة عبر متجرك الإلكتروني.',
+      'انتظار الدراسة الشاملة لمدة 6 أسابيع يعني ضياع الموقع المؤكد بنسبة 100%.',
+      'توقيع عقد إيجار ملزم لـ5 سنوات دفعة واحدة يحمل مخاطرة إذا لم تنجح المدينة الجديدة.',
+    ],
+    missingInformation: [
+      'إمكانية التفاوض على «حق خيار» (Option Contract) أو شرط خروج مرن بعد السنة الأولى.',
+    ],
+    hiddenAssumptions: [
+      'افتراض أن جميع القرارات ذات اتجاه واحد غير قابل للرجوع (One-way doors).',
+      'افتراض أن انتظار اكتمال المعلومات بنسبة 100% هو دائمًا الخيار الأكثر حكمة.',
+    ],
+    stakeholders: [
+      {
+        name: 'فريق التوسع',
+        role: 'محرك النمو',
+        declaredPosition: 'البيانات المتاحة كافية جدًا والموقع لقطة لا تتكرر.',
+        hiddenInterest: 'اقتناص الفرصة قبل المنافسين.',
+      },
+      {
+        name: 'المستشار المالي المحافظ',
+        role: 'حارس المخاطر',
+        declaredPosition: 'لا توقع أي عقد قبل اكتمال دراسة الـ6 أسابيع مهما ضاعت الفرص.',
+        hiddenInterest: 'تجنب لومه إذا تعثر الفرع الجديد.',
+      },
+    ],
+    conflictingGoals: [
+      'اقتناص فرصة موقع استراتيجي بسعر ممتاز قبل فوات الأوان.',
+      'حماية الشركة من التزام طويل الأمد في سوق غير مختبر بالكامل.',
+    ],
+    stage1: {
+      stageTitle: 'المرحلة الأولى: الحسم تحت عدم اليقين',
+      narrative:
+        'المالك ينتظر ردك قبل نهاية الأسبوع، والمستشار يطلب شهرًا ونصفًا للدراسة.',
+      promptQuestion: 'كيف تتصرف أمام نقص المعلومات وضيق الوقت؟',
+      additionalInfo: {
+        buttonLabel: 'أحتاج إلى معلومات إضافية: فحص طلبات الشحن الإلكتروني الواردة من ذلك الحي تحديدًا',
+        revealedText:
+          'أظهرت بيانات متجرك الإلكتروني أن ذلك الحي وحده يمثل 18% من طلبات الشحن الخارجي لديك، كما أبدى المالك استعداده لمنحك عقدًا سنويًا قابلًا للتجديد التلقائي بدل الإلزام الخمسي مقابل دفع إيجار الربع الأول مقدمًا!',
+        costNote: 'استخراج فوري من بياناتك الداخلية ومكالمة تفاوضية.',
+        skillBonus: { alternative_generation: 9, cognitive_flexibility: 8 },
+      },
+      options: [
+        {
+          id: 'strat_03_o1',
+          label: 'رفض الفرصة والانتظار 6 أسابيع لإجراء الدراسة الكاملة حتى لو ضاع الموقع',
+          philosophy: 'شلل التحليل (Analysis Paralysis) وطلب اليقين التام',
+          decisionQualityScore: 52,
+          outcomeQualityScore: 46,
+          skillImpacts: {
+            logical_analysis: 58,
+            critical_thinking: 55,
+            alternative_generation: 42,
+            consequence_foresight: 50,
+            stakeholder_empathy: 55,
+            cognitive_flexibility: 42,
+          },
+          strengthPoint: 'تجنبت المخاطرة المباشرة.',
+          improvementNote: 'طلب يقين بنسبة 100% في بيئة ديناميكية يعني التنازل عن جميع الفرص لصالح المنافسين الأكثر مرونة.',
+          unexaminedAssumption: 'افترضت أن الدراسة الورقية بعد 6 أسابيع ستعطيك يقينًا يفوق تجربة السوق الفعلية بعقد مرن.',
+          patternSignal: 'analysis_paralysis',
+          leadsToBranch: 'A',
+        },
+        {
+          id: 'strat_03_o2',
+          label: 'اقتناص الموقع مع تحويل القرار إلى «خطوة قابلة للانعكاس»: التفاوض على بند خروج بعد السنة الأولى وتجهيز الفرع بنموذج معياري منخفض التكلفة التأسيسية',
+          philosophy: 'تحويل القرار المصيري إلى خيار محدود المخاطر (Asymmetric Option)',
+          decisionQualityScore: 95,
+          outcomeQualityScore: 94,
+          skillImpacts: {
+            logical_analysis: 94,
+            critical_thinking: 92,
+            alternative_generation: 96,
+            consequence_foresight: 95,
+            stakeholder_empathy: 90,
+            cognitive_flexibility: 96,
+          },
+          strengthPoint: 'أدركت أن البيانات المتاحة (65% + طلبات المتجر الإلكتروني) كافية للتحرك طالما صممت سقفًا للخسارة ومرونة للخروج.',
+          improvementNote: 'استخدم الأشهر الثلاثة الأولى لاختبار المزيج السلعي الأنسب للمدينة الجديدة.',
+          leadsToBranch: 'B',
+        },
+        {
+          id: 'strat_03_o3',
+          label: 'توقيع عقد ملزم لـ5 سنوات مع إنفاق ميزانية ديكورات فاخرة جدًا دون أي شرط خروج',
+          philosophy: 'الاندفاع الكامل دون شبكة أمان',
+          decisionQualityScore: 54,
+          outcomeQualityScore: 50,
+          skillImpacts: {
+            logical_analysis: 52,
+            critical_thinking: 50,
+            alternative_generation: 48,
+            consequence_foresight: 45,
+            stakeholder_empathy: 55,
+            cognitive_flexibility: 50,
+          },
+          strengthPoint: 'اقتنصت الموقع بسرعة.',
+          improvementNote: 'السرعة في اقتناص الفرصة لا تبرر تضخيم التكاليف الثابتة غير القابلة للاسترداد.',
+          patternSignal: 'rushed_closure',
+          leadsToBranch: 'C',
+        },
+      ],
+    },
+    stage2Branches: [
+      {
+        branchKey: 'A',
+        stageTitle: 'المرحلة الثانية: استحواذ المنافس على الموقع',
+        narrative:
+          'اكتملت الدراسة بعد 6 أسابيع لتؤكد أن الموقع كان ممتازًا جدًا، لكن منافسك استأجره وافتتح فرعه هناك بالفعل.',
+        newInfoTitle: 'موقع بديل متاح الآن',
+        newInfoDetail:
+          'ظهر موقع ثانٍ في نفس الشارع بسعر السوق العادي، ولديك الآن بيانات الدراسة كاملة.',
+        promptQuestion: 'كيف تتعامل مع الفرصة الثانية؟',
+        options: [
+          {
+            id: 'strat_03_a1',
+            label: 'التحرك الفوري لاستئجار الموقع الثاني وتبني قاعدة الـ70% من المعلومات للقرارات المستقبلية القابلة للتعديل',
+            philosophy: 'التعلم من تكلفة التأخر وتحديث منهجية القرار',
+            decisionQualityScore: 86,
+            outcomeQualityScore: 78,
+            skillImpacts: {
+              logical_analysis: 85,
+              critical_thinking: 86,
+              alternative_generation: 84,
+              consequence_foresight: 85,
+              stakeholder_empathy: 82,
+              cognitive_flexibility: 92,
+            },
+            strengthPoint: 'تجاوزت الحسرة على الفرصة الأولى وعدّلت قاعدة اتخاذ القرار لديك.',
+            improvementNote: 'حين تكون المعلومة الإضافية أغلى من تكلفة التجربة المحدودة، فالتجربة أولى.',
+            endingKey: 'E3',
+          },
+          {
+            id: 'strat_03_a2',
+            label: 'طلب دراسة جديدة لمدة شهر إضافي لمعرفة أثر افتتاح فرع المنافس قبل التحرك',
+            philosophy: 'التسويف اللانهائي تحت غطاء البحث العلمي',
+            decisionQualityScore: 34,
+            outcomeQualityScore: 28,
+            skillImpacts: {
+              logical_analysis: 35,
+              critical_thinking: 34,
+              alternative_generation: 30,
+              consequence_foresight: 32,
+              stakeholder_empathy: 40,
+              cognitive_flexibility: 28,
+            },
+            strengthPoint: 'لا توجد ميزة في تكرار نفس الشلل التحليلي.',
+            improvementNote: 'طلب المعلومات هنا لم يعد للتحقق بل للهروب من مسؤولية اتخاذ القرار.',
+            patternSignal: 'analysis_paralysis',
+            endingKey: 'E2',
+          },
+        ],
+      },
+      {
+        branchKey: 'B',
+        stageTitle: 'المرحلة الثانية: قراءة بيانات التشغيل الفعلي',
+        narrative:
+          'افتُتح الفرع بتجهيز معياري مرن، وفي الشهرين الأولين حقق مبيعات تفوق التوقعات في فئة منتجات الشركات بينما كانت مبيعات الأفراد متوسطة.',
+        newInfoTitle: 'تعديل المزيج السلعي',
+        newInfoDetail:
+          'بفضل التجهيز المرن، يمكنك إعادة تخصيص 60% من المساحة لخدمة قطاع الشركات في المدينة الجديدة دون تكلفة إضافية.',
+        promptQuestion: 'كيف تستثمر هذه البيانات الميدانية؟',
+        options: [
+          {
+            id: 'strat_03_b1',
+            label: 'تكييف المعروضات فورًا لتناسب طلب الشركات الفعلي وتثبيت عقد الموقع بالسعر التفضيلي',
+            philosophy: 'التعلم السريع من الميدان وتثبيت المكاسب',
+            decisionQualityScore: 96,
+            outcomeQualityScore: 96,
+            skillImpacts: {
+              logical_analysis: 95,
+              critical_thinking: 94,
+              alternative_generation: 95,
+              consequence_foresight: 96,
+              stakeholder_empathy: 92,
+              cognitive_flexibility: 97,
+            },
+            strengthPoint: 'أثبتّ أن الدخول المرن للسوق يمنح معلومات حقيقية لا تمنحها أي دراسة نظرية.',
+            improvementNote: 'وثّق هذا النموذج المعياري للتوسع في المدن القادمة.',
+            endingKey: 'E1',
+          },
+          {
+            id: 'strat_03_b2',
+            label: 'الإصرار على نفس توزيع البضائع المطابق لمدينتك الأولى دون تعديل',
+            philosophy: 'الجمود التشغيلي بعد مرونة التأسيس',
+            decisionQualityScore: 60,
+            outcomeQualityScore: 65,
+            skillImpacts: {
+              logical_analysis: 62,
+              critical_thinking: 60,
+              alternative_generation: 58,
+              consequence_foresight: 60,
+              stakeholder_empathy: 58,
+              cognitive_flexibility: 52,
+            },
+            strengthPoint: 'حافظت على توحيد الشكل.',
+            improvementNote: 'الهدف من الدخول المرن هو التعلم والتعديل وفق سلوك السوق الجديد.',
+            endingKey: 'E3',
+          },
+        ],
+      },
+      {
+        branchKey: 'C',
+        stageTitle: 'المرحلة الثانية: عبء التكاليف التأسيسية الباهظة',
+        narrative:
+          'افتتحت الفرع بديكورات فاخرة جدًا استنزفت السيولة، وتبين أن عملاء المدينة الجديدة يهتمون بسرعة التوريد أكثر من فخامة المعرض.',
+        newInfoTitle: 'تحسين العائد على المساحة',
+        newInfoDetail:
+          'يمكنك تحويل نصف المعرض إلى نقطة إمداد سريع لطلبات المتجر الإلكتروني لرفع العائد وتغطية التكلفة.',
+        promptQuestion: 'كيف ترفع جدوى الفرع؟',
+        options: [
+          {
+            id: 'strat_03_c1',
+            label: 'دمج نقطة الإمداد السريع للطلبات الإلكترونية داخل الفرع لتعظيم العائد على الإيجار',
+            philosophy: 'المرونة في تعدد وظائف الأصل',
+            decisionQualityScore: 86,
+            outcomeQualityScore: 82,
+            skillImpacts: {
+              logical_analysis: 86,
+              critical_thinking: 84,
+              alternative_generation: 88,
+              consequence_foresight: 85,
+              stakeholder_empathy: 84,
+              cognitive_flexibility: 90,
+            },
+            strengthPoint: 'عوّضت التكلفة التأسيسية العالية بابتكار مصدر دخل مزدوج للموقع.',
+            improvementNote: 'ابدأ دائمًا بتجهيز رشيق (Lean) قبل إنفاق مبالغ ضخمة في سوق جديد.',
+            endingKey: 'E1',
+          },
+          {
+            id: 'strat_03_c2',
+            label: 'رفع أسعار المنتجات في الفرع الجديد بـ20% لتعويض تكلفة الديكور',
+            philosophy: 'تحميل العميل تكلفة خطأك الاستثماري',
+            decisionQualityScore: 42,
+            outcomeQualityScore: 36,
+            skillImpacts: {
+              logical_analysis: 42,
+              critical_thinking: 40,
+              alternative_generation: 38,
+              consequence_foresight: 38,
+              stakeholder_empathy: 35,
+              cognitive_flexibility: 40,
+            },
+            strengthPoint: 'حاولت رفع الهامش الحسابي.',
+            improvementNote: 'العميل يدفع مقابل القيمة التي يحصل عليها لا مقابل تكاليفك الغارقة في الديكور.',
+            endingKey: 'E2',
+          },
+        ],
+      },
+    ],
+    endings: {
+      E1: {
+        id: 'strat_03_e1',
+        title: 'اقتناص الفرصة بذكاء احتمالي ومخاطرة محكومة',
+        summary:
+          'أصبح الفرع الجديد ثاني أكبر مصدر ربح للشركة مع توفير 25% في الإيجار السنوي، بفضل الجمع بين سرعة المبادرة وتصميم شروط خروج مرنة.',
+        outcomeType: 'good_decision_good_outcome',
+        decisionQuality: 95,
+        outcomeQuality: 95,
+        decisionVsOutcomeExplanation:
+          'بدل الانتظار العقيم لليقين الكامل أو القفز الأعمى، صممت عقدًا يحد من الخسارة القصوى ويترك المكسب مفتوحًا.',
+        longTermImpact: 'منهجية توسع رشيقة تتفوق على المنافسين البيروقراطيين.',
+        stakeholderReactions: [
+          { stakeholder: 'الفريق والمستشار المالي', reaction: 'إعجاب بكيفية الجمع بين الجرأة التجارية والتحوط التعاقدي.' },
+        ],
+      },
+      E2: {
+        id: 'strat_03_e2',
+        title: 'ضياع الفرص بشلل التحليل أو الخسارة بالاندفاع غير المحسوب',
+        summary:
+          'إما أن الشركة بقيت تدرس السوق نظريًا حتى استولى المنافسون على المواقع، أو تورطت في تكاليف ثابتة باهظة وأسعار منفرة.',
+        outcomeType: 'weak_decision_bad_outcome',
+        decisionQuality: 38,
+        outcomeQuality: 32,
+        decisionVsOutcomeExplanation:
+          'التطرف نحو طلب يقين 100% أو الإقدام بلا سقف خسارة كلاهما يفشل في إدارة عدم اليقين.',
+        longTermImpact: 'انكماش تنافسي وتفويت لنمو السوق.',
+        stakeholderReactions: [
+          { stakeholder: 'فريق التوسع', reaction: 'إحباط من ضياع الفرص الواضحة.' },
+        ],
+      },
+      E3: {
+        id: 'strat_03_e3',
+        title: 'دخول متأخر بتكلفة أعلى بعد فوات الميزة السعرية',
+        summary:
+          'توسعت الشركة لاحقًا ونجحت تشغيليًا، لكنها خسرت خصم الـ25% والموقع الأول بسبب التردد الابتدائي.',
+        outcomeType: 'balanced_tradeoff',
+        decisionQuality: 72,
+        outcomeQuality: 70,
+        decisionVsOutcomeExplanation:
+          'تم تصحيح منهجية القرار، مع دفع تكلفة الفرصة البديلة للتأخر الأول.',
+        longTermImpact: 'نمو مقبول مع سرعة أعلى في القرارات اللاحقة.',
+        stakeholderReactions: [
+          { stakeholder: 'الإدارة', reaction: 'استيعاب عملي لقاعدة الاكتفاء بـ70% من المعلومات للقرارات القابلة للتعديل.' },
+        ],
+      },
+    },
+    alternativePathSuggestion: {
+      title: 'قاعدة 70% من المعلومات + هندسة القابلية للانعكاس (Reversibility)',
+      explanation:
+        'عندما تملك 65–70% من البيانات وتكون الفرصة محدودة زمنيًا، لا تطلب مزيدًا من الوقت بل صمم «بند خروج مرن» يجعل القرار قابلًا للتعديل بتكلفة محدودة.',
+    },
+    coreLesson:
+      'أفضل الاستراتيجيين لا ينتظرون زوال الضباب بالكامل، بل يتحركون بخطوات محسوبة تجعل الخسارة المحتملة محدودة والمكسب المحتمل مضاعفًا.',
+    practicalExercise: {
+      question: 'فكر في قرار تؤجله منذ شهور بحجة «جمع مزيد من المعلومات»:',
+      reflectionPrompts: [
+        'ما المعلومة المحددة التي تنتظرها، وهل ستغير قرارك فعلًا؟',
+        'كيف يمكنك تحويل هذا القرار الكبير إلى تجربة صغيرة محدودة التكلفة خلال أسبوع؟',
+      ],
+    },
+    relatedAcademyLessonIds: ['acad_uncertainty', 'acad_probabilistic'],
+  },
+  {
+    id: 'strat_04',
+    worldId: 'strategic',
+    title: 'الاعتماد على مورد وحيد رخيص مقابل تنويع سلسلة الإمداد',
+    subtitle: 'إدارة المخاطر النادرة عالية الأثر (Tail Risks) والمرونة التشغيلية',
+    difficulty: 4,
+    estimatedMinutes: 4,
+    decisionType: 'تفكير احتمالي وإدارة مخاطر',
+    targetSkills: ['consequence_foresight', 'logical_analysis', 'critical_thinking'],
+    initialSituation:
+      'مصنعك يعتمد في توريد شريحة إلكترونية أساسية على موردين اثنين. اليوم عرض عليك المورد الأول «شركة الشرق» خصمًا قدره 12% إذا منحته عقدًا حصريًا بنسبة 100% واستغنيت عن المورد الثاني تمامًا. هذا الخصم يرفع أرباحك السنوية بمقدار 90 ألف دولار، لكن أي توقف في مصنع المورد الوحيد سيشل إنتاجك بالكامل.',
+    knownFacts: [
+      'الوفر السنوي من الحصرية يبلغ 90 ألف دولار.',
+      'خسارة توقف خط إنتاجك لأسبوع واحد فقط تبلغ 150 ألف دولار.',
+      'المورد الثاني يرفض البقاء كمورد احتياطي إذا قلت حصته عن 25% من الطلبات.',
+    ],
+    missingInformation: [
+      'سجل انقطاعات الشحن في إقليم «شركة الشرق» خلال السنوات الخمس الماضية.',
+      'إمكانية التفاوض على خصم كميات (8%) مقابل حصة 75% دون توقيع شرط الحصرية القاتل.',
+    ],
+    hiddenAssumptions: [
+      'افتراض أن المستقبل سيكون خاليًا من الاضطرابات اللوجستية لمجرد أن الأشهر الستة الماضية كانت هادئة.',
+      'افتراض أن «الكفاءة القصوى في الظروف المثالية» أهم من «البقاء في الظروف الطارئة».',
+    ],
+    stakeholders: [
+      {
+        name: 'مدير المشتريات',
+        role: 'الباحث عن خفض التكاليف المباشرة',
+        declaredPosition: 'وفر الـ90 ألف دولار رقم مضمون في ميزانية هذا العام.',
+        hiddenInterest: 'مكافأته السنوية مرتبطة بنسبة خفض تكلفة المشتريات.',
+      },
+      {
+        name: 'مدير التشغيل والإنتاج',
+        role: 'المسؤول عن استمرارية المصنع',
+        declaredPosition: 'الاعتماد على مصدر وحيد يضع رقبتنا في يد طرف واحد.',
+        hiddenInterest: 'تجنب توقف خطوط الإنتاج وخسارة عقود التوريد للعملاء.',
+      },
+    ],
+    conflictingGoals: [
+      'خفض تكاليف الشراء المباشرة وتعظيم هامش الربح الحالي.',
+      'تحصين سلسلة الإمداد ضد مخاطر التوقف الكارثي والاحتكار.',
+    ],
+    stage1: {
+      stageTitle: 'المرحلة الأولى: تقييم عرض الحصرية',
+      narrative:
+        'العقد الحصري جاهز للتوقيع، ومدير المشتريات يرى أن رفض 90 ألف دولار إهدار للمال.',
+      promptQuestion: 'ما قرارك بشأن هيكلة الموردين؟',
+      additionalInfo: {
+        buttonLabel: 'أحتاج إلى معلومات إضافية: حساب القيمة المتوقعة للمخاطر والتفاوض على معادلة (75% / 25%)',
+        revealedText:
+          'أظهر الحساب الاحتمالي أن احتمال تعطل الشحن لمدة أسبوعين مرة كل سنتين هو 30% (خسارة متوقعة: 300 ألف دولار)، كما وافقت «شركة الشرق» على منحك خصم 8% مقابل 75% من الحصة دون حصرية!',
+        costNote: 'ساعة تحليل مخاطر ومكالمة تفاوضية.',
+        skillBonus: { logical_analysis: 9, consequence_foresight: 8 },
+      },
+      options: [
+        {
+          id: 'strat_04_o1',
+          label: 'توقيع عقد الحصرية 100% مع شركة الشرق لحصد وفر الـ90 ألف دولار فورًا',
+          philosophy: 'تحسين الكفاءة القصيرة على حساب الهشاشة الاستراتيجية',
+          decisionQualityScore: 42,
+          outcomeQualityScore: 34,
+          skillImpacts: {
+            logical_analysis: 45,
+            critical_thinking: 40,
+            alternative_generation: 38,
+            consequence_foresight: 32,
+            stakeholder_empathy: 50,
+            cognitive_flexibility: 42,
+          },
+          strengthPoint: 'حققت خفضًا مباشرًا في فاتورة المشتريات.',
+          improvementNote: 'بعت مرونتك الاستراتيجية وسلمت لمورد واحد سلطة احتكارية عليك مقابل وفر يمحوه توقف أسبوع واحد.',
+          unexaminedAssumption: 'افترضت أن المورد الحصري لن يرفع أسعاره عند التجديد بعد أن تخرج البدائل من السوق.',
+          patternSignal: 'short_termism',
+          leadsToBranch: 'A',
+        },
+        {
+          id: 'strat_04_o2',
+          label: 'اعتماد توزيع (75% للمورد الأول بخصم 8% + 25% للمورد الثاني) مع مخزون أمان يكفي 3 أسابيع',
+          philosophy: 'الجمع بين وفر الحجم والمرونة ضد الصدمات (Antifragile Supply Chain)',
+          decisionQualityScore: 95,
+          outcomeQualityScore: 94,
+          skillImpacts: {
+            logical_analysis: 95,
+            critical_thinking: 94,
+            alternative_generation: 95,
+            consequence_foresight: 96,
+            stakeholder_empathy: 90,
+            cognitive_flexibility: 92,
+          },
+          strengthPoint: 'حصلت على ثلثي الخصم (60 ألف دولار) مع إبقاء المورد الثاني جاهزًا ومنافسًا، فحميت المصنع من التوقف والابتزاز.',
+          improvementNote: 'اربط مكافأة مدير المشتريات بـ«التكلفة المعدلة بالمخاطر» لا بالسعر الخام فقط.',
+          leadsToBranch: 'B',
+        },
+        {
+          id: 'strat_04_o3',
+          label: 'رفض أي تفاوض والإبقاء على التوزيع القديم (50% / 50%) بالسعر المرتفع دون طلب خصم كميات',
+          philosophy: 'الحذر الجامد وتفويت فرص التفاوض الآمنة',
+          decisionQualityScore: 64,
+          outcomeQualityScore: 65,
+          skillImpacts: {
+            logical_analysis: 65,
+            critical_thinking: 64,
+            alternative_generation: 52,
+            consequence_foresight: 70,
+            stakeholder_empathy: 62,
+            cognitive_flexibility: 58,
+          },
+          strengthPoint: 'حميت تعدد الموردين.',
+          improvementNote: 'كان بإمكانك كسب خصم 8% عبر معادلة (75/25) دون خسارة المورد الثاني.',
+          leadsToBranch: 'C',
+        },
+      ],
+    },
+    stage2Branches: [
+      {
+        branchKey: 'A',
+        stageTitle: 'المرحلة الثانية: أزمة الشحن المفاجئة',
+        narrative:
+          'في الشهر الخامس، تسببت أزمة ملاحية في تأخر شحنات «شركة الشرق» لمدة 3 أسابيع، وحين تواصلت مع المورد الثاني السابق اعتذر لأن خطوط إنتاجه محجوزة بالكامل لعملاء آخرين.',
+        newInfoTitle: 'خطر توقف المصنع',
+        newInfoDetail:
+          'مخزونك ينفد بعد 4 أيام، وشحن الشرائح جوًا بشكل طارئ يكلف 65 ألف دولار.',
+        promptQuestion: 'كيف تتصرف لتفادي توقف المصنع؟',
+        options: [
+          {
+            id: 'strat_04_a1',
+            label: 'اعتماد الشحن الجوي الطارئ فورًا لمنع توقف المصنع، ثم إعادة تأهيل المورد الثاني بحصة ثابتة 25%',
+            philosophy: 'احتواء الخسارة الكارثية وإصلاح الهشاشة البنيوية',
+            decisionQualityScore: 86,
+            outcomeQualityScore: 72,
+            skillImpacts: {
+              logical_analysis: 88,
+              critical_thinking: 85,
+              alternative_generation: 84,
+              consequence_foresight: 86,
+              stakeholder_empathy: 82,
+              cognitive_flexibility: 90,
+            },
+            strengthPoint: 'دفعت 65 ألفًا لحماية المصنع من خسارة 450 ألفًا (قرار سليم تحت الأزمة).',
+            improvementNote: 'لاحظ كيف التهمت أزمة واحدة كل وفر الحصرية تقريبًا.',
+            endingKey: 'E3',
+          },
+          {
+            id: 'strat_04_a2',
+            label: 'رفض دفع تكلفة الشحن الجوي وانتظار السفينة المتأخرة مع إيقاف المصنع أسبوعين',
+            philosophy: 'التوفير الصغير الذي يسبب الخسارة الكبرى (Penny Wise, Pound Foolish)',
+            decisionQualityScore: 30,
+            outcomeQualityScore: 22,
+            skillImpacts: {
+              logical_analysis: 30,
+              critical_thinking: 28,
+              alternative_generation: 30,
+              consequence_foresight: 25,
+              stakeholder_empathy: 32,
+              cognitive_flexibility: 28,
+            },
+            strengthPoint: 'لا توجد نقطة قوة.',
+            improvementNote: 'رفض دفع 65 ألفًا تسبب في خسارة 300 ألف دولار وغرامات تأخير للعملاء.',
+            endingKey: 'E2',
+          },
+        ],
+      },
+      {
+        branchKey: 'B',
+        stageTitle: 'المرحلة الثانية: اختبار الأزمة في الشهر الخامس',
+        narrative:
+          'عندما ضربت أزمة الشحن إقليم «شركة الشرق» في الشهر الخامس، استطاع مصنعك الاستمرار دون توقف دقيقة واحدة بفضل مخزون الأمان ورفع حصة المورد الثاني مؤقتًا إلى 60%!',
+        newInfoTitle: 'فرصة توسع سوقي أثناء تعطل المنافسين',
+        newInfoDetail:
+          'المصانع المنافسة التي اعتمدت على مورد وحيد توقفت خطوطها، وعملاؤهم يطلبون الشراء منك.',
+        promptQuestion: 'كيف تستثمر جاهزيتك التشغيلية؟',
+        options: [
+          {
+            id: 'strat_04_b1',
+            label: 'تلبية طلبات العملاء الجدد بعقود توريد طويلة الأمد، فتحول تكلفة التأمين والمرونة إلى أرباح مضاعفة',
+            philosophy: 'تحويل المتانة التشغيلية إلى ميزة تنافسية (Antifragility)',
+            decisionQualityScore: 96,
+            outcomeQualityScore: 97,
+            skillImpacts: {
+              logical_analysis: 96,
+              critical_thinking: 95,
+              alternative_generation: 95,
+              consequence_foresight: 98,
+              stakeholder_empathy: 92,
+              cognitive_flexibility: 95,
+            },
+            strengthPoint: 'أدركت أن المرونة ليست مجرد تكلفة تأمين، بل هي أصل استراتيجي يجعلك تربح حين يتعثر الآخرون في الأزمات.',
+            improvementNote: 'وثّق هذه الحالة في سياسة إدارة المخاطر للشركة.',
+            endingKey: 'E1',
+          },
+          {
+            id: 'strat_04_b2',
+            label: 'الامتناع عن استقبال أي عميل جديد خوفًا من استنفاد المخزون',
+            philosophy: 'التحفظ المفرط وقت الحصاد',
+            decisionQualityScore: 68,
+            outcomeQualityScore: 74,
+            skillImpacts: {
+              logical_analysis: 70,
+              critical_thinking: 68,
+              alternative_generation: 64,
+              consequence_foresight: 68,
+              stakeholder_empathy: 65,
+              cognitive_flexibility: 65,
+            },
+            strengthPoint: 'حافظت على عملائك الحاليين بأمان.',
+            improvementNote: 'مع وجود المورد الثاني النشط، كان بإمكانك استيعاب أفضل العملاء الجدد بعقود طويلة.',
+            endingKey: 'E3',
+          },
+        ],
+      },
+      {
+        branchKey: 'C',
+        stageTitle: 'المرحلة الثانية: تحسين شروط التعاقد المتوازن',
+        narrative:
+          'مر المصنع بسلام خلال أزمة الشحن بفضل وجود الموردين، والآن حان موعد تجديد العقود السنوية.',
+        newInfoTitle: 'التفاوض المبني على الأداء',
+        newInfoDetail:
+          'يمكنك الآن طرح معادلة (70% للمورد الأفضل سعرًا وأداءً / 30% للمورد الثاني) للحصول على خصم 7%.',
+        promptQuestion: 'كيف تجدد العقود؟',
+        options: [
+          {
+            id: 'strat_04_c1',
+            label: 'اعتماد معادلة (70% / 30%) التنافسية التي تمنحك خصم الكميات وتبقي الموردين في حالة تنافس دائم',
+            philosophy: 'التوازن الديناميكي بين الكفاءة والأمان',
+            decisionQualityScore: 90,
+            outcomeQualityScore: 88,
+            skillImpacts: {
+              logical_analysis: 90,
+              critical_thinking: 88,
+              alternative_generation: 90,
+              consequence_foresight: 90,
+              stakeholder_empathy: 86,
+              cognitive_flexibility: 88,
+            },
+            strengthPoint: 'جمعت بين الأمان التام والخصم المالي التنافسي.',
+            improvementNote: 'كان يمكن تفعيل هذه المعادلة منذ بداية العام.',
+            endingKey: 'E1',
+          },
+          {
+            id: 'strat_04_c2',
+            label: 'الانجرار الآن لعقد حصرية 100% ظنًا أن أزمة الشحن لن تتكرر',
+            philosophy: 'مغالطة المقامر بعد انتهاء الأزمة',
+            decisionQualityScore: 44,
+            outcomeQualityScore: 40,
+            skillImpacts: {
+              logical_analysis: 44,
+              critical_thinking: 42,
+              alternative_generation: 40,
+              consequence_foresight: 40,
+              stakeholder_empathy: 45,
+              cognitive_flexibility: 42,
+            },
+            strengthPoint: 'بحثت عن الوفر.',
+            improvementNote: 'نجاتك في المرة الأولى بفضل تعدد الموردين هي أكبر دليل على عدم التخلي عنه.',
+            endingKey: 'E2',
+          },
+        ],
+      },
+    ],
+    endings: {
+      E1: {
+        id: 'strat_04_e1',
+        title: 'مرونة استراتيجية تحول الأزمة العامة إلى تفوق سوقي',
+        summary:
+          'حصدت 60 ألف دولار من وفر الكميات، وحين وقعت أزمة الشحن العالمية استمر مصنعك بكامل طاقته وكسبت عقودًا جديدة بقيمة 400 ألف دولار من عملاء المنافسين المتوقفين.',
+        outcomeType: 'good_decision_good_outcome',
+        decisionQuality: 96,
+        outcomeQuality: 96,
+        decisionVsOutcomeExplanation:
+          'حساب القيمة المتوقعة للمخاطر النادرة عالية الأثر (Tail Risk) أثبت أن دفع 30 ألف دولار كـ«قسط مرونة» هو أعظم استثمار استراتيجي.',
+        longTermImpact: 'سلسلة إمداد عصية على الكسر وحصة سوقية أكبر.',
+        stakeholderReactions: [
+          { stakeholder: 'فريق الإنتاج والمبيعات', reaction: 'فخر بكون المصنع الوحيد الذي لم يتأخر عن عملائه يومًا واحدًا.' },
+        ],
+      },
+      E2: {
+        id: 'strat_04_e2',
+        title: 'شلل الإنتاج وخسارة ثلاثة أضعاف الوفر الموعود',
+        summary:
+          'أدى الاعتماد الحصري على مورد واحد إلى توقف خطوط الإنتاج لأسبوعين، فتبخر وفر الـ90 ألف دولار أمام خسائر تجاوزت 300 ألف دولار.',
+        outcomeType: 'weak_decision_bad_outcome',
+        decisionQuality: 36,
+        outcomeQuality: 28,
+        decisionVsOutcomeExplanation:
+          'التركيز على الوفر المؤكد الصغير وتجاهل الخطر النادر الكارثي هو خطأ كلاسيكي في التفكير الاحتمالي.',
+        longTermImpact: 'خسارة عملاء رئيسيين واضطرار للعودة للمورد الثاني بشروط أصعب.',
+        stakeholderReactions: [
+          { stakeholder: 'الإدارة العليا', reaction: 'مراجعة شاملة لسياسات المشتريات ومنع العقود الحصرية الأحادية.' },
+        ],
+      },
+      E3: {
+        id: 'strat_04_e3',
+        title: 'استمرارية مقبولة بتكلفة أعلى من الممكن',
+        summary:
+          'نجا المصنع من التوقف الكامل، لكن غياب التوازن الأمثل في البداية كلف الشركة نفقات طارئة أو وفرًا ضائعًا.',
+        outcomeType: 'balanced_tradeoff',
+        decisionQuality: 74,
+        outcomeQuality: 72,
+        decisionVsOutcomeExplanation:
+          'تمت حماية أصل المصنع مع تعلم أهمية معادلة (75/25).',
+        longTermImpact: 'استقرار تشغيلي مستمر.',
+        stakeholderReactions: [
+          { stakeholder: 'مدير المشتريات والإنتاج', reaction: 'توافق على معايير مشتركة للكفاءة والأمان.' },
+        ],
+      },
+    },
+    alternativePathSuggestion: {
+      title: 'معادلة الشريك الرئيسي والشريك الاحتياطي النشط (75% / 25%)',
+      explanation:
+        'في الموارد الحرجة، لا تقبل 100% مع مورد واحد مهما بلغ الخصم؛ امنح 75% للأفضل سعرًا لتحصل على معظم الخصم، وأبقِ 25% للمورد الثاني ليظل خط إنتاجه جاهزًا لك.',
+    },
+    coreLesson:
+      'الكفاءة القصوى التي تلغي كل هامش أمان هي «هشاشة مقنّعة»؛ القرار الاستراتيجي يقيم الاحتمالات مضروبة في حجم الأثر لو وقع الحدث.',
+    practicalExercise: {
+      question: 'فكر في عملك أو مصادر دخلك أو أدواتك التقنية:',
+      reflectionPrompts: [
+        'ما «نقطة الفشل الوحيدة» (Single Point of Failure) التي لو تعطلت اليوم لتوقف كل شيء لديك؟',
+        'ما التكلفة البسيطة التي يمكنك دفعها الآن لإنشاء بديل احتياطي جاهز؟',
+      ],
+    },
+    relatedAcademyLessonIds: ['acad_probabilistic', 'acad_expected_value'],
+  },
+  {
+    id: 'strat_05',
+    worldId: 'strategic',
+    title: 'التفكير العكسي قبل إطلاق المبادرة الاستراتيجية الكبرى',
+    subtitle: 'استخدام تقنية تحليل الفشل المسبق (Pre-Mortem) لاكتشاف النقاط العمياء',
+    difficulty: 3,
+    estimatedMinutes: 4,
+    decisionType: 'تفكير عكسي وتخطيط استراتيجي',
+    targetSkills: ['critical_thinking', 'consequence_foresight', 'cognitive_flexibility'],
+    initialSituation:
+      'فريقك الإداري متحمس بالإجماع لإطلاق خدمة اشتراك منزلي جديدة الأسبوع القادم بعد 4 أشهر من التحضير. في الاجتماع الأخير، بدا الجميع واثقين بنسبة 100% من النجاح، ولم يجرؤ أحد على ذكر أي احتمال للفشل خوفًا من أن يوصف بالسلبية.',
+    knownFacts: [
+      'الإجماع السريع بلا أي تحفظات في المشاريع المعقدة غالبًا ما يخفي «تفكير القطيع» (Groupthink).',
+      'المشروع يستثمر 50% من ميزانية التسويق السنوية.',
+      'لم يتم اختبار عملية إلغاء الاشتراك أو قدرة مندوبي التوصيل في أوقات الذروة المسائية.',
+    ],
+    missingInformation: [
+      'المخاوف الحقيقية المكتومة لدى مديري العمليات والدعم الفني.',
+    ],
+    hiddenAssumptions: [
+      'افتراض أن حماس الفريق الداخلي يعكس سلوك العميل الفعلي في الميدان.',
+      'افتراض أن طرح سيناريوهات الفشل قبل الإطلاق يضعف الروح المعنوية.',
+    ],
+    stakeholders: [
+      {
+        name: 'أعضاء الفريق المتخصصون',
+        role: 'المنفذون الميدانيون',
+        declaredPosition: 'المشروع رائع ونحن جاهزون للإطلاق.',
+        hiddenInterest: 'كل عضو يرى ثغرة في قسمه لكنه يخشى إفساد فرحة المدير العام.',
+      },
+      {
+        name: 'العملاء الأوائل',
+        role: 'الحكم الحقيقي على الخدمة',
+        declaredPosition: 'تجربة الخدمة إذا كانت سلسة وموثوقة.',
+        hiddenInterest: 'عدم التسامح مع تأخر التوصيل في الأسبوع الأول.',
+      },
+    ],
+    conflictingGoals: [
+      'الحفاظ على حماس الفريق وسرعة الإطلاق.',
+      'كشف القنابل الموقوتة الخفية وإبطالها قبل مواجهة الجمهور.',
+    ],
+    stage1: {
+      stageTitle: 'المرحلة الأولى: كسر الإجماع المفرط',
+      narrative:
+        'الجميع يصفق استعدادًا لإنهاء الاجتماع والبدء بالحملة الإعلانية الكبرى.',
+      promptQuestion: 'ماذا تفعل كقائد استراتيجي قبل رفع الجلسة؟',
+      additionalInfo: {
+        buttonLabel: 'أحتاج إلى معلومات إضافية: إجراء تمرين «تشريح الفشل المسبق» (Pre-Mortem) مكتوبًا لمدة 15 دقيقة',
+        revealedText:
+          'حين طلبت من كل عضو أن يكتب بصمت على ورقة: «لنفترض أننا بعد 6 أشهر وقد فشل المشروع تمامًا، فما السبب؟»، كُشفت ثغرتان خطيرتان: (1) تطبيق المندوبين ينهار إذا زادت الطلبات المتزامنة عن 200 طلب، (2) شروط الإرجاع غير واضحة قانونيًا!',
+        costNote: '15 دقيقة فقط من التفكير العكسي المنظم.',
+        skillBonus: { critical_thinking: 10, consequence_foresight: 9 },
+      },
+      options: [
+        {
+          id: 'strat_05_o1',
+          label: 'المباركة الفورية للإجماع والانطلاق بالحملة الإعلانية القصوى غدًا دون إثارة أي أسئلة سلبية',
+          philosophy: 'الانجراف مع التفاؤل الجماعي (Groupthink & Optimism Bias)',
+          decisionQualityScore: 44,
+          outcomeQualityScore: 36,
+          skillImpacts: {
+            logical_analysis: 45,
+            critical_thinking: 38,
+            alternative_generation: 40,
+            consequence_foresight: 36,
+            stakeholder_empathy: 55,
+            cognitive_flexibility: 42,
+          },
+          strengthPoint: 'حافظت على الأجواء الاحتفالية في القاعة.',
+          improvementNote: 'الواقع في السوق لا يجامل حماس القاعة؛ غياب أي نقد في مشروع كبير علامة خطر وليست علامة صحة.',
+          unexaminedAssumption: 'افترضت أن صمت الفريق يعني عدم وجود ثغرات.',
+          patternSignal: 'rushed_closure',
+          leadsToBranch: 'A',
+        },
+        {
+          id: 'strat_05_o2',
+          label: 'تطبيق تمرين «التفكير العكسي (Pre-Mortem)» لكشف أسباب الفشل المحتملة، ثم معالجة ثغرة تطبيق المندوبين وإطلاق الخدمة تدريجيًا',
+          philosophy: 'التفكير العكسي (Inversion) وتحصين الخطة قبل المعركة',
+          decisionQualityScore: 96,
+          outcomeQualityScore: 95,
+          skillImpacts: {
+            logical_analysis: 95,
+            critical_thinking: 96,
+            alternative_generation: 94,
+            consequence_foresight: 96,
+            stakeholder_empathy: 92,
+            cognitive_flexibility: 94,
+          },
+          strengthPoint: 'منحت الفريق شرعية نفسية لقول الحقيقة عبر سؤال افتراضي ذكي، فأنقذت الإطلاق من انهيار تقني مؤكد.',
+          improvementNote: 'اجعل تمرين التفكير العكسي خطوة ثابتة قبل كل إطلاق رئيسي.',
+          leadsToBranch: 'B',
+        },
+        {
+          id: 'strat_05_o3',
+          label: 'التشكيك العلني الحاد في عمل الفريق وتأجيل المشروع 3 أشهر كاملة بدافع القلق العام',
+          philosophy: 'الهدم المحبط دون منهجية تشخيص محددة',
+          decisionQualityScore: 54,
+          outcomeQualityScore: 50,
+          skillImpacts: {
+            logical_analysis: 55,
+            critical_thinking: 60,
+            alternative_generation: 45,
+            consequence_foresight: 56,
+            stakeholder_empathy: 38,
+            cognitive_flexibility: 50,
+          },
+          strengthPoint: 'أدركت خطر التفاؤل المفرط.',
+          improvementNote: 'التفكير العكسي أداة بناءة لاستخراج الثغرات المحددة وإصلاحها في أيام، وليس تشكيكًا عامًا يحبط الفريق ويؤجل المشروع شهورًا.',
+          leadsToBranch: 'C',
+        },
+      ],
+    },
+    stage2Branches: [
+      {
+        branchKey: 'A',
+        stageTitle: 'المرحلة الثانية: انهيار تطبيق المندوبين ليلة الإطلاق',
+        narrative:
+          'نجحت الحملة الإعلانية في جلب 600 طلب في المساء الأول، فانهار تطبيق المندوبين عند الطلب رقم 200، وتأخرت 400 طلبية في ليلة الافتتاح!',
+        newInfoTitle: 'اعتراف متأخر من مهندس العمليات',
+        newInfoDetail:
+          'قال المهندس: «كنت أخشى حدوث ذلك لكنني لم أرد أن أبدو متشائمًا في اجتماع الأسبوع الماضي».',
+        promptQuestion: 'كيف تدير الأزمة وتصلح ثقافة الفريق؟',
+        options: [
+          {
+            id: 'strat_05_a1',
+            label: 'إيقاف الإعلانات مؤقتًا حتى رفع سعة الخادم، وتعويض المتضررين، ثم إقرار جلسة «الناقد الشرعي» قبل أي قرار قادم',
+            philosophy: 'الاحتواء العملي وإصلاح ثقافة الصمت المؤسسي',
+            decisionQualityScore: 86,
+            outcomeQualityScore: 74,
+            skillImpacts: {
+              logical_analysis: 86,
+              critical_thinking: 88,
+              alternative_generation: 84,
+              consequence_foresight: 85,
+              stakeholder_empathy: 86,
+              cognitive_flexibility: 92,
+            },
+            strengthPoint: 'عالجت العطل التقني والعطل الثقافي (خوف الفريق من المصارحة).',
+            improvementNote: 'خمس عشرة دقيقة من التفكير العكسي قبل الإطلاق كانت ستوفر عليك خسارة 400 عميل أول.',
+            endingKey: 'E3',
+          },
+          {
+            id: 'strat_05_a2',
+            label: 'معاقبة المهندس لأنه لم يتكلم، مع استمرار الحملة الإعلانية رغم العطل',
+            philosophy: 'مضاعفة الكارثة التقنية والثقافية',
+            decisionQualityScore: 30,
+            outcomeQualityScore: 22,
+            skillImpacts: {
+              logical_analysis: 30,
+              critical_thinking: 28,
+              alternative_generation: 30,
+              consequence_foresight: 25,
+              stakeholder_empathy: 25,
+              cognitive_flexibility: 28,
+            },
+            strengthPoint: 'لا توجد نقطة قوة.',
+            improvementNote: 'إدخال عملاء جدد إلى نظام متعطل يحرق ميزانية التسويق لتوليد سمعة سيئة!',
+            endingKey: 'E2',
+          },
+        ],
+      },
+      {
+        branchKey: 'B',
+        stageTitle: 'المرحلة الثانية: إغلاق الثغرتين في 72 ساعة',
+        narrative:
+          'بفضل كشف الثغرة في جلسة التفكير العكسي، رفع فريق الهندسة سعة خادم المندوبين إلى 2,000 طلب متزامن خلال 3 أيام، وبُسّطت سياسة الإرجاع.',
+        newInfoTitle: 'جاهزية الإطلاق المتدرج',
+        newInfoDetail:
+          'النظام جاهز الآن، ويمكنك البدء بألف مشترك أول في اليومين الأولين ثم فتح الحملة الكاملة.',
+        promptQuestion: 'كيف تدشن الإطلاق الآن؟',
+        options: [
+          {
+            id: 'strat_05_b1',
+            label: 'الإطلاق المتدرج لأول 1,000 مشترك لمراقبة الأداء الحي، ثم فتح الحملة الكبرى في اليوم الثالث بعد ثبات المؤشرات',
+            philosophy: 'الجمع بين التفكير العكسي والتدرج الميداني',
+            decisionQualityScore: 97,
+            outcomeQualityScore: 96,
+            skillImpacts: {
+              logical_analysis: 96,
+              critical_thinking: 96,
+              alternative_generation: 95,
+              consequence_foresight: 97,
+              stakeholder_empathy: 94,
+              cognitive_flexibility: 95,
+            },
+            strengthPoint: 'جمعت بين الحماس العالي والتحصين المسبق، فحقق الإطلاق نجاحًا قياسيًا بلا أعطال.',
+            improvementNote: 'كرم الموظفين الذين كشفوا الثغرات في جلسة Pre-Mortem.',
+            endingKey: 'E1',
+          },
+          {
+            id: 'strat_05_b2',
+            label: 'تأجيل الإطلاق شهرًا إضافيًا للبحث عن ثغرات افتراضية أخرى غير مهمة',
+            philosophy: 'المبالغة في التحوط بعد إصلاح الثغرات الحرجة',
+            decisionQualityScore: 66,
+            outcomeQualityScore: 70,
+            skillImpacts: {
+              logical_analysis: 68,
+              critical_thinking: 66,
+              alternative_generation: 64,
+              consequence_foresight: 66,
+              stakeholder_empathy: 65,
+              cognitive_flexibility: 65,
+            },
+            strengthPoint: 'حرصت على الجودة.',
+            improvementNote: 'الهدف من التفكير العكسي هو التحصين السريع للانطلاق بثقة، لا التحول إلى التردد الدائم.',
+            endingKey: 'E3',
+          },
+        ],
+      },
+      {
+        branchKey: 'C',
+        stageTitle: 'المرحلة الثانية: تحويل القلق العام إلى فحص محدد',
+        narrative:
+          'أحبط الفريق من التأجيل الطويل غير المبرر، وطلبوا منك تحديد ما الذي يجب فحصه بالضبط للانطلاق.',
+        newInfoTitle: 'تحديد نقاط الفحص الحرجة',
+        newInfoDetail:
+          'عند سؤالهم بشكل محدد، ظهرت مسألة سعة تطبيق المندوبين وتم إصلاحها في 3 أيام فقط.',
+        promptQuestion: 'هل تعيد تقديم موعد الإطلاق بعد إصلاح الثغرة؟',
+        options: [
+          {
+            id: 'strat_05_c1',
+            label: 'إلغاء تأجيل الثلاثة أشهر والانطلاق هذا الأسبوع فور نجاح اختبار الضغط التقني',
+            philosophy: 'المرونة في ربط الجدول الزمني بالجاهزية الفعلية',
+            decisionQualityScore: 88,
+            outcomeQualityScore: 86,
+            skillImpacts: {
+              logical_analysis: 88,
+              critical_thinking: 86,
+              alternative_generation: 86,
+              consequence_foresight: 88,
+              stakeholder_empathy: 88,
+              cognitive_flexibility: 92,
+            },
+            strengthPoint: 'عدّلت القرار الزمني فور زوال السبب التقني وأعدت الحماس للفريق.',
+            improvementNote: 'استخدم أسلوب الأسئلة المحددة (Pre-Mortem) بدل التأجيل العشوائي مستقبلًا.',
+            endingKey: 'E1',
+          },
+          {
+            id: 'strat_05_c2',
+            label: 'الإبقاء على تأجيل الثلاثة أشهر لمجرد أنك أعلنته سابقًا',
+            philosophy: 'الجمود الإداري',
+            decisionQualityScore: 45,
+            outcomeQualityScore: 42,
+            skillImpacts: {
+              logical_analysis: 45,
+              critical_thinking: 42,
+              alternative_generation: 40,
+              consequence_foresight: 42,
+              stakeholder_empathy: 40,
+              cognitive_flexibility: 35,
+            },
+            strengthPoint: 'حافظت على الموعد المؤجل.',
+            improvementNote: 'إهدار ثلاثة أشهر من عمر السوق بعد جاهزية المنتج تكلفة فرصة بديلة فادحة.',
+            endingKey: 'E2',
+          },
+        ],
+      },
+    ],
+    endings: {
+      E1: {
+        id: 'strat_05_e1',
+        title: 'إطلاق محصن بالتفكير العكسي يحقق نجاحًا مستدامًا',
+        summary:
+          'تم إغلاق ثغرة الخادم قبل الإطلاق بـ72 ساعة فقط، واستقبلت المنصة آلاف المشتركين بسلاسة تامة، وترسخت ثقافة المصارحة الذكية في الفريق.',
+        outcomeType: 'good_decision_good_outcome',
+        decisionQuality: 96,
+        outcomeQuality: 96,
+        decisionVsOutcomeExplanation:
+          'طرح سؤال «كيف يمكن أن نفشل؟» قبل الانطلاق كشف في 15 دقيقة ما كانت ستكشفه السوق بتكلفة باهظة.',
+        longTermImpact: 'ثقافة مؤسسية تجمع بين الطموح العالي واليقظة النقدية.',
+        stakeholderReactions: [
+          { stakeholder: 'الفريق', reaction: 'شعور بالأمان النفسي والفخر بنجاح الإطلاق من اليوم الأول.' },
+          { stakeholder: 'المشتركون', reaction: 'تجربة سلسة وتوصيات شفهية إيجابية واسعة.' },
+        ],
+      },
+      E2: {
+        id: 'strat_05_e2',
+        title: 'تعثر علني مكلف بسبب صمت المجاملة',
+        summary:
+          'انهار النظام أمام العملاء الأوائل في ليلة الإطلاق رغم أن المشكلة كانت معروفة لأحد المهندسين الذي خشي الكلام في أجواء المجاملة الجماعية.',
+        outcomeType: 'weak_decision_bad_outcome',
+        decisionQuality: 37,
+        outcomeQuality: 30,
+        decisionVsOutcomeExplanation:
+          'غياب آلية منظمة لاستخراج الاعتراضات والمخاطر يجعل القائد أعمى عن الحقائق الميدانية.',
+        longTermImpact: 'خسارة ميزانية الإطلاق وتضرر سمعة الخدمة الجديدة.',
+        stakeholderReactions: [
+          { stakeholder: 'العملاء الأوائل', reaction: 'إلغاء فوري للاشتراكات بسبب تأخر التوصيل.' },
+        ],
+      },
+      E3: {
+        id: 'strat_05_e3',
+        title: 'تصحيح ناجح بعد بداية متعثرة أو متأخرة',
+        summary:
+          'استقرت الخدمة بعد تدارك الأخطاء وتبني منهجية الفحص المسبق للقرارات القادمة.',
+        outcomeType: 'balanced_tradeoff',
+        decisionQuality: 75,
+        outcomeQuality: 72,
+        decisionVsOutcomeExplanation:
+          'التعلم من الموقف أرسى قاعدة جديدة للفريق.',
+        longTermImpact: 'اعتماد رسمي لتمرين Pre-Mortem في الشركة.',
+        stakeholderReactions: [
+          { stakeholder: 'الفريق', reaction: 'التزام بالمصارحة التقنية المبكرة.' },
+        ],
+      },
+    },
+    alternativePathSuggestion: {
+      title: 'تمرين تشريح الفشل المسبق (Pre-Mortem & Inversion)',
+      explanation:
+        'حين ترى إجماعًا مفرطًا، اطلب من الجميع كتابة سيناريو افتراضي: «لقد مر عام وفشل المشروع، ما الأسباب الثلاثة التي أدت لذلك؟»؛ هذا يحرر العقول لكشف النقاط العمياء.',
+    },
+    coreLesson:
+      'التفكير العكسي لا يدعو للتشاؤم، بل يسأل: «ما الذي يجب أن نتجنبه لنضمن ألا نفشل؟»؛ إزالة أسباب الفشل أضمن طريق للنجاح.',
+    practicalExercise: {
+      question: 'فكر في هدف أو مشروع تخطط له هذا العام:',
+      reflectionPrompts: [
+        'لنفترض أنك بعد عام من اليوم لم تحقق هذا الهدف، ما الأسباب الثلاثة الأكثر احتمالًا لتعثره؟',
+        'ما الإجراء الوقائي البسيط الذي يمكنك وضعه اليوم لمنع كل سبب منها؟',
+      ],
+    },
+    relatedAcademyLessonIds: ['acad_inversion', 'acad_cognitive_biases'],
+  },
+];
+
+export const STRATEGIC_SCENARIOS: Scenario[] = strategicBlueprints.map(
+  buildScenarioFromBlueprint
+);
