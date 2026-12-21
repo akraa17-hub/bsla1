@@ -149,12 +149,26 @@ describe('Order 08-A & 08-A.1 — Android Packaging, Platform Adapter, Signing &
     const workflow = fs.readFileSync(path.resolve(process.cwd(), '.github/workflows/android-apk.yml'), 'utf-8');
     expect(workflow).not.toContain('\t');
     expect(workflow).toContain('workflow_dispatch:');
-    expect(workflow).toContain('npm run lint');
-    expect(workflow).toContain('npm test');
+    expect(workflow).toContain('oven-sh/setup-bun@v2');
+    expect(workflow).toContain('bun-version: \'1.4.5\'');
+    expect(workflow).toContain('bun install --frozen-lockfile');
+    expect(workflow).toContain('bun run lint');
+    expect(workflow).toContain('bun run test');
+    expect(workflow).toContain('bun run build');
+    expect(workflow).toContain('bunx cap sync android');
+    expect(workflow).not.toContain('--legacy-peer-deps');
+    expect(workflow).not.toContain('--force');
     expect(workflow).toContain('ANDROID_KEYSTORE_BASE64');
     expect(workflow).toContain('ANDROID_VERSION_CODE');
     expect(workflow).toContain('rm -f "$RUNNER_TEMP/bousalah-signing.jks"');
     expect(workflow).toContain('if: always()');
+
+    const pkg = JSON.parse(fs.readFileSync(path.resolve(process.cwd(), 'package.json'), 'utf-8')) as {
+      dependencies?: Record<string, string>;
+      devDependencies?: Record<string, string>;
+    };
+    expect(pkg.dependencies?.esbuild).toBeUndefined();
+    expect(pkg.devDependencies?.esbuild).toBeUndefined();
 
     const rootIgnore = fs.readFileSync(path.resolve(process.cwd(), '.gitignore'), 'utf-8');
     expect(rootIgnore).toContain('*.jks');

@@ -18,13 +18,15 @@
    - اترك حقل `api_base_url` فارغًا لإنتاج **APK يعمل محليًا بالكامل دون إنترنت** (السيناريوهات، التقييم الأولي، الأكاديمية، الألعاب، المرصد).
    - أو أدخل رابط الخادم السحابي (`https://...` مثل عنوان النشر الفعلي الذي يستضيف `server.ts` و`GEMINI_API_KEY`) لتفعيل التوليد الذكي والتحليل الدلالي من الهاتف.
 4. ينفذ المسار السحابي تلقائيًا:
-   - `Node 22` + `Java 21 (Temurin)` + `Android SDK 36`
-   - `npm install --no-audit --no-fund`
-   - `npm run lint` + `npm test`
-   - `npm run build` (تضمين `dist/` داخل APK)
-   - `npx cap sync android`
+   - `Node 22` + `Bun 1.4.5` (`oven-sh/setup-bun@v2`)
+   - `bun install --frozen-lockfile` (اعتمادًا على `bun.lock` الموحّد دون `--legacy-peer-deps` أو `--force`)
+   - `bun run test` + `bun run lint`
+   - `bun run build` (تضمين `dist/` داخل APK)
+   - `Java 21 (Temurin)` + `Android SDK 36`
+   - `bunx cap sync android`
    - `./gradlew assembleDebug --no-daemon --stacktrace`
-5. نزّل ملف التثبيت **`bousalah-android-debug-apk`** (`bousalah-0.8.0-debug.apk`) من قسم **Artifacts** وثبّته على جهاز Android.
+   - التحقق من التوقيع وإنشاء بصمة `SHA-256`
+5. نزّل ملف التثبيت **`bousalah-android-apk-b<run_number>`** (`bousalah-0.8.0-b<run_number>-debug.apk` و`.sha256`) من قسم **Artifacts** وثبّته على جهاز Android.
 
 ---
 
@@ -72,4 +74,4 @@
 ## 6. ملاحظة بيانات المستخدم والنسخة النظيفة للرفع
 - بيانات **المتصفح** لا تنتقل تلقائيًا إلى **Android WebView** لأن كل منصة تملك مخزن `localStorage` مستقلًا.
 - جرى تجهيز نسخة نظيفة وجاهزة للرفع اليدوي إلى GitHub (في حال عدم استخدام زر الربط):
-  **`bousalah-2.0-order08a1-github-ready.zip`** (`225` ملفًا، `1,851 KB`، خالية من `node_modules/` و`dist/` و`.backups/` والأسرار ومفاتيح التوقيع).
+  **`bousalah-2.0-order08a2-github-ready.zip`** (محدّثة بعد إزالة تعارض `esbuild` وتوحيد `bun.lock` و`.github/workflows/android-apk.yml`، خالية من `node_modules/` و`dist/` و`.backups/` والأسرار ومفاتيح التوقيع).

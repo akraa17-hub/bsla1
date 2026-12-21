@@ -36,39 +36,36 @@ jobs:
     timeout-minutes: 25
 
     steps:
-      - name: Checkout repository
+      - name: 1. Checkout repository
         uses: actions/checkout@v4
 
-      - name: Setup Node.js 22
+      - name: 2. Setup Node.js 22
         uses: actions/setup-node@v4
         with:
           node-version: '22'
 
-      - name: Setup Java 21 (Temurin)
-        uses: actions/setup-java@v4
+      - name: 3. Setup Bun 1.4.5 (project package manager)
+        uses: oven-sh/setup-bun@v2
         with:
-          distribution: 'temurin'
-          java-version: '21'
+          bun-version: '1.4.5'
 
-      - name: Setup Android SDK (API 36)
-        uses: android-actions/setup-android@v3
-        with:
-          packages: 'platforms;android-36 build-tools;36.0.0'
+      - name: 4. Install dependencies from frozen bun.lock
+        run: bun install --frozen-lockfile
 
-      - name: Install dependencies
-        run: npm install --no-audit --no-fund
-
-      - name: Run TypeScript check and automated tests
+      - name: 5. Run automated tests
         run: |
           set -o pipefail
           echo "## BOUSALAH Android Cloud Build" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Package Manager: \`bun 1.4.5 (--frozen-lockfile)\`" >> "$GITHUB_STEP_SUMMARY"
           echo "- Application ID (provisional): \`com.bousalah.app\`" >> "$GITHUB_STEP_SUMMARY"
           echo "- Version Code: \`${{ github.run_number }}\`" >> "$GITHUB_STEP_SUMMARY"
           echo "- Version Name: \`${{ github.event.inputs.version_name || '0.8.0' }}\`" >> "$GITHUB_STEP_SUMMARY"
-          npm run lint
-          npm test
+          bun run test
 
-      - name: Verify no real secrets or server SDK bundled in client source
+      - name: 6. Run TypeScript type checking
+        run: bun run lint
+
+      - name: Verify no real secrets or server SDK in client source
         run: |
           if grep -rnIE 'AIza[0-9A-Za-z_-]{30,}' src public index.html; then
             echo "::error::Potential API key detected in client source!"
@@ -79,7 +76,7 @@ jobs:
             exit 1
           fi
 
-      - name: Build web assets (bundled into APK)
+      - name: 7. Build production web assets (bundled into APK)
         env:
           VITE_API_BASE_URL: ${{ github.event.inputs.api_base_url || vars.VITE_API_BASE_URL || '' }}
         run: |
@@ -88,7 +85,7 @@ jobs:
           else
             echo "- AI Remote API: not configured (offline-first local APK)" >> "$GITHUB_STEP_SUMMARY"
           fi
-          npm run build
+          bun run build
 
       - name: Verify built dist does not contain server API keys
         run: |
@@ -97,8 +94,19 @@ jobs:
             exit 1
           fi
 
-      - name: Sync Capacitor Android project
-        run: npx cap sync android
+      - name: 8. Setup Java 21 (Temurin)
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '21'
+
+      - name: 9. Setup Android SDK (API 36)
+        uses: android-actions/setup-android@v3
+        with:
+          packages: 'platforms;android-36 build-tools;36.0.0'
+
+      - name: 10. Sync Capacitor Android project
+        run: bunx cap sync android
 
       - name: Decode optional stable signing keystore from GitHub Secrets
         id: signing
@@ -123,7 +131,7 @@ jobs:
       - name: Ensure Gradle wrapper is executable
         run: chmod +x android/gradlew
 
-      - name: Build Android APK with Gradle
+      - name: 11. Build Android APK with Gradle
         working-directory: android
         env:
           ANDROID_VERSION_CODE: ${{ github.run_number }}
@@ -134,7 +142,7 @@ jobs:
           ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
         run: ./gradlew assembleDebug --no-daemon --stacktrace
 
-      - name: Verify APK integrity, signature, and checksum
+      - name: 12-13. Verify APK integrity, signature, and create SHA-256
         id: apk
         run: |
           APK_SRC="android/app/build/outputs/apk/debug/app-debug.apk"
@@ -145,6 +153,7 @@ jobs:
           echo "apk_file=$APK_OUT" >> "$GITHUB_OUTPUT"
           ls -lh "$APK_OUT"
           SHA=$(sha256sum "$APK_OUT" | awk '{print $1}')
+          echo "$SHA  $APK_OUT" > "${APK_OUT}.sha256"
           echo "- APK Artifact: \`$APK_OUT\`" >> "$GITHUB_STEP_SUMMARY"
           echo "- SHA-256: \`$SHA\`" >> "$GITHUB_STEP_SUMMARY"
           if command -v apksigner >/dev/null 2>&1; then
@@ -157,9 +166,11 @@ jobs:
         if: always()
         run: rm -f "$RUNNER_TEMP/bousalah-signing.jks"
 
-      - name: Upload installable APK artifact
+      - name: 14. Upload installable APK and checksum to Artifacts
         uses: actions/upload-artifact@v4
         with:
           name: bousalah-android-apk-b${{ github.run_number }}
-          path: ${{ steps.apk.outputs.apk_file }}
+          path: |
+            ${{ steps.apk.outputs.apk_file }}
+            ${{ steps.apk.outputs.apk_file }}.sha256
           retention-days: 30
